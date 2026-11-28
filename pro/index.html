@@ -823,7 +823,7 @@ async function tell(){const notes=S.frames.length?S.frames.map((f,i)=>f.note?`Ka
 
 /* ---------- views ---------- */
 function go(v){if(!['taktik','antrenman','plan','egitim'].includes(v))v='taktik';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));if(location.hash.slice(1)!==v){try{history.replaceState(null,'','#'+v)}catch(e){}}if(v==='plan')renderPlan();if(v!=='taktik')stopPlay();window.scrollTo({top:0})}
-function tv(on){document.body.classList.toggle('tv',on);if(on){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}renderTimeline()}else{S.tilt=false;try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}renderAll()}}
+function tv(on){document.body.classList.toggle('tv',on);if(on){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}renderTimeline()}else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}renderAll()}}
 function cinema(){S.narr=true;S.tilt=true;S.loop=false;syncToggles();tv(true);renderAll()}
 
 /* library */
@@ -935,7 +935,9 @@ document.addEventListener('keydown',e=>{if($('#mod').classList.contains('on')){i
 const H0=location.hash.slice(1);
 renderTools();renderAdd();renderLib();renderLessons();setPlayBtn();
 if(!restore(store.get('atpPro.cur',null))){loadScenario(SC[0],false);U=[]}else{const sc=SC.find(x=>x.t===S.title);if(sc&&S.frames.length===sc.f.length){loadScenario(sc,false);U=[]}}
+S.showB=true;S.tilt=true;S.radar=true;S.narr=true;
 syncControls();renderAll();
+if(!H0||H0==='taktik'){document.body.classList.add('tv');renderTimeline()}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){loadVoices()}
 bot(`Merhaba hocam! ${SC.length} taktik hazır. Ne yapmak istediğini yaz ya da söyle: “sahte 9”, “kanat pres tuzağı”, “rakip 5-4-1”. Taktik adını yazınca tahtada sesli oynatırım.`);
 go(H0||'taktik');
