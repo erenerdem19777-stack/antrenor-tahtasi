@@ -1,0 +1,31 @@
+name: APK derle
+on:
+  push:
+    branches: [android-apk]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.9' }
+      - name: Derle
+        run: gradle -p android assembleDebug --no-daemon
+      - name: Adlandır
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk AntrenorTahtasiPro.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: AntrenorTahtasiPro-apk, path: AntrenorTahtasiPro.apk }
+      - name: Sürüm yayınla
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-${{ github.run_number }}
+          name: Antrenör Tahtası Pro APK (${{ github.run_number }})
+          target_commitish: android-apk
+          make_latest: false
+          body: "Android için Antrenör Tahtası Pro. AntrenorTahtasiPro.apk dosyasını telefona indirip kurun."
+          files: AntrenorTahtasiPro.apk
