@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>İNAL Digital</title>
+<meta name="description" content="İNAL Digital, gündelik işleri kolaylaştıran dijital asistan uygulamaları geliştirir: Coach Board Pro ve Tarım Dilekçem.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="İNAL Digital">
+<meta property="og:title" content="İNAL Digital · Digital life puts time at your command.">
+<meta property="og:description" content="Dijitalleşen hayat, zamanı senin emrine verir. Coach Board Pro ve Tarım Dilekçem.">
+<meta property="og:image" content="https://erenerdem19777-stack.github.io/antrenor-tahtasi/inal/og.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#07111d">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: kurumsal ama sıcak bir teknoloji şirketi; kısa, güvenli cümleler.
+   IDEA: logodaki "i ve onay işareti": iş halloldu. Her bölüm bir işi kolaylaştırır.
+   PICTURE: ortada telefon (Coach Board Pro, 3B saha), iki yanda yüzen uygulama kartları, arkada büyük logo işareti.
+   COLOUR and TYPE: gece laciverti, çelik mavisi, mercan vurgusu; Barlow Condensed başlıklar, Barlow metin.
+   LAYOUT: ortalanmış kahraman alanı, ürünler sırayla, video, vizyon, çağrı bandı, alt bilgi. */
+:root{color-scheme:dark;--bg:#07111d;--bg2:#0d1b2e;--bg3:#132842;--ln:rgba(159,182,200,.16);--ink:#eef3f8;--mut:#9fb6c8;--acc:#ff5a3c;--ok:#34d399}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;font-weight:700;line-height:1.04;margin:0;text-wrap:balance}
+a{color:inherit}
+img{display:block;max-width:100%}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(5vw,18px)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;font:700 19px "Barlow Condensed";letter-spacing:.3px;text-decoration:none;border:1px solid var(--ln);background:rgba(255,255,255,.04);color:var(--ink);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:rgba(255,255,255,.08)}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#1d0702}
+.btn svg{width:20px;height:20px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:rgba(7,17,29,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--ln)}
+.nav .wrap{display:flex;align-items:center;gap:22px;height:72px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;margin-right:auto}
+.brand svg{width:42px;height:42px}
+.brand b{font:700 30px/1 "Barlow Condensed";letter-spacing:1px}
+.brand small{display:block;font:600 11px/1 Barlow;letter-spacing:6px;color:var(--mut);margin-top:3px}
+.links{display:flex;gap:6px}
+.links a{text-decoration:none;color:var(--mut);font-weight:600;padding:10px 12px;border-radius:10px;min-height:44px;display:flex;align-items:center}
+.links a:hover{color:#fff;background:rgba(255,255,255,.05)}
+.lang{min-height:44px;min-width:56px;border-radius:12px;border:1px solid var(--ln);background:var(--bg2);color:#fff;font:700 16px "Barlow Condensed";letter-spacing:1px;cursor:pointer}
+/* hero */
+.hero{position:relative;padding:72px 0 40px;text-align:center;overflow:hidden;background:radial-gradient(70% 60% at 50% 30%,#14304f,transparent 70%)}
+.hero .kick{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;border:1px solid var(--ln);background:rgba(255,255,255,.04);color:var(--mut);font-weight:600;font-size:15px}
+.hero .kick i{width:8px;height:8px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(52,211,153,.18)}
+.hero h1{font-size:clamp(44px,7.2vw,96px);margin:22px auto 0;max-width:15ch}
+.hero h1 em{font-style:normal;color:var(--acc)}
+.hero .sub{color:var(--mut);font-size:clamp(17px,1.6vw,21px);max-width:60ch;margin:20px auto 0}
+.hero .ctas{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:30px}
+.stage{position:relative;height:clamp(460px,56vw,640px);margin-top:46px}
+.bigmark{position:absolute;left:50%;top:50%;width:min(720px,92vw);transform:translate(-50%,-50%);opacity:.14}
+.phone{position:absolute;left:50%;bottom:-120px;width:clamp(230px,24vw,300px);aspect-ratio:9/19;transform:translateX(-50%);border-radius:42px;padding:10px;background:linear-gradient(160deg,#2a4766,#0c1828);box-shadow:0 40px 90px rgba(0,0,0,.65),inset 0 0 0 1px rgba(255,255,255,.12)}
+.phone img{width:100%;height:100%;object-fit:cover;border-radius:33px}
+.phone::before{content:"";position:absolute;top:18px;left:50%;width:80px;height:20px;margin-left:-40px;border-radius:12px;background:#05090f;z-index:2}
+.float{position:absolute;display:flex;align-items:center;gap:14px;padding:14px 18px 14px 14px;border-radius:22px;background:rgba(13,27,46,.86);border:1px solid var(--ln);backdrop-filter:blur(8px);box-shadow:0 24px 60px rgba(0,0,0,.45);text-align:left;animation:bob 6s ease-in-out infinite}
+.float img{width:64px;height:64px;border-radius:16px}
+.float b{display:block;font:700 22px/1.1 "Barlow Condensed"}
+.float span{font-size:14px;color:var(--mut)}
+.f1{left:max(2vw,10px);top:22%}
+.f2{right:max(2vw,10px);top:44%;animation-delay:-3s}
+.chip{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;margin-top:6px}
+.chip.ok{background:rgba(52,211,153,.14);color:#6ee7b7}.chip.soon{background:rgba(255,90,60,.16);color:#ffb3a3}.chip.beta{background:rgba(255,210,63,.14);color:#ffe08a}
+@keyframes bob{50%{transform:translateY(-12px)}}
+/* sections */
+section.band{padding:clamp(64px,8vw,110px) 0;border-top:1px solid var(--ln)}
+.eyebrow{color:var(--acc);font-weight:700;font-size:15px;margin-bottom:12px}
+.band h2{font-size:clamp(36px,4.6vw,58px)}
+.lead{color:var(--mut);font-size:19px;max-width:62ch;margin:16px 0 0}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,70px);align-items:center;margin-top:56px}
+.prod.rev{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.prod.rev .ptext{order:2}
+.phead{display:flex;align-items:center;gap:18px}
+.phead img{width:84px;height:84px;border-radius:22px;box-shadow:0 14px 34px rgba(0,0,0,.45)}
+.phead h3{font-size:44px}
+.ptext p{color:var(--mut);margin:18px 0 0}
+.feats{list-style:none;padding:0;margin:22px 0 28px;display:grid;gap:12px}
+.feats li{display:flex;gap:12px;align-items:flex-start}
+.feats li::before{content:"";flex:none;width:22px;height:22px;margin-top:3px;border-radius:7px;background:var(--acc) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%231d0702' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.shot{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 40px 90px rgba(0,0,0,.5);background:var(--bg2)}
+.shot img{width:100%}
+.tarimart{position:relative;aspect-ratio:4/3;border-radius:24px;overflow:hidden;border:1px solid var(--ln);background:radial-gradient(80% 80% at 30% 20%,#1d6b38,#0b2a17 70%);display:grid;place-items:center;box-shadow:0 40px 90px rgba(0,0,0,.5)}
+.doc{width:min(58%,330px);aspect-ratio:3/4;border-radius:14px;background:#f6f8f4;color:#1b2a1f;padding:7% 8%;box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(-4deg);font-size:clamp(9px,1.05vw,13px);line-height:1.5}
+.doc b{display:block;font:700 1.5em/1.1 "Barlow Condensed";margin-bottom:.6em;color:#17431f}
+.doc i{display:block;height:.55em;border-radius:4px;background:#d9e2d6;margin:.7em 0}
+.doc i.s{width:62%}
+.doc .sig{margin-top:1.4em;display:flex;justify-content:space-between;align-items:end;font-size:.85em;color:#56705a}
+.doc .sig span{width:40%;border-bottom:1.5px solid #2c5a34;height:1.6em}
+.tarimart img{position:absolute;right:7%;bottom:9%;width:22%;border-radius:22%;box-shadow:0 16px 40px rgba(0,0,0,.45);transform:rotate(6deg)}
+.stamp{position:absolute;z-index:2;left:6%;top:7%;padding:8px 14px;border-radius:10px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);font:700 18px "Barlow Condensed";color:#fff}
+.next{margin-top:64px;padding:28px;border-radius:24px;border:1px dashed rgba(159,182,200,.35);display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.next .plus{width:64px;height:64px;border-radius:18px;background:var(--bg3);display:grid;place-items:center;font:700 40px/1 "Barlow Condensed";color:var(--acc)}
+.next h3{font-size:30px}.next p{margin:4px 0 0;color:var(--mut)}
+/* video */
+.vid{margin-top:40px;border-radius:24px;overflow:hidden;border:1px solid var(--ln);box-shadow:0 40px 90px rgba(0,0,0,.55);background:#000}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:16/9;background:#000}
+/* vision */
+.vision{background:radial-gradient(60% 80% at 80% 20%,#16324f,transparent 70%)}
+.quote{font:700 clamp(34px,5vw,68px)/1.05 "Barlow Condensed";max-width:18ch;margin-top:8px}
+.quote em{font-style:normal;color:var(--acc)}
+.pillars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:48px}
+.pill{padding:26px;border-radius:22px;background:rgba(13,27,46,.7);border:1px solid var(--ln)}
+.pill .n{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:var(--bg3);margin-bottom:18px}
+.pill .n svg{width:24px;height:24px}
+.pill h3{font-size:28px}.pill p{color:var(--mut);margin:10px 0 0}
+/* cta */
+.cta{padding:clamp(56px,7vw,90px) 0;background:linear-gradient(120deg,#ff5a3c,#ff7a4d);color:#1d0702}
+.cta .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+.cta h2{font-size:clamp(32px,4.4vw,54px);max-width:20ch}
+.cta .btn{background:#1d0702;color:#fff;border-color:#1d0702}
+footer{padding:44px 0;border-top:1px solid var(--ln);color:var(--mut);font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;align-items:center}
+footer .brand b{font-size:24px}footer .brand svg{width:34px;height:34px}
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.float{animation:none}html{scroll-behavior:auto}}
+@media (max-width:900px){.prod,.prod.rev{grid-template-columns:minmax(0,1fr)}.prod.rev .ptext{order:0}.pillars{grid-template-columns:minmax(0,1fr)}.links{display:none}}
+@media (max-width:600px){.hero{padding-top:44px}.stage{height:520px}.f1{top:6%;left:10px}.f2{top:auto;bottom:40px;right:10px}.float{padding:10px 14px 10px 10px}.float img{width:48px;height:48px}.float b{font-size:18px}.phead h3{font-size:36px}.phead img{width:68px;height:68px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1e3a5f"/><stop offset="1" stop-color="#0d1b2e"/></linearGradient>
+<symbol id="mark" viewBox="0 0 100 100"><rect x="4" y="4" width="92" height="92" rx="26" fill="url(#lg)" stroke="#2b4d78" stroke-width="1.5"/><path d="M43 40V64Q43 72 51 70L74 52" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/><circle cx="43" cy="24" r="8" fill="#ff5a3c"/></symbol>
+</defs></svg>
+
+<header class="nav"><div class="wrap">
+  <a class="brand" href="#top" aria-label="İNAL Digital ana sayfa"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>İNAL</b><small>DIGITAL</small></span></a>
+  <nav class="links" aria-label="Bölümler"><a href="#urunler" data-en="Products">Ürünler</a><a href="#video" data-en="Video">Video</a><a href="#vizyon" data-en="Vision">Vizyon</a></nav>
+  <button class="lang" id="lang" type="button" aria-label="Dili değiştir">EN</button>
+</div></header>
+
+<main id="top">
+<section class="hero"><div class="wrap">
+  <span class="kick"><i></i><span data-en="Coach Board Pro is live on the web">Coach Board Pro web’de yayında</span></span>
+  <h1 data-en-html="Digital life puts time <em>at your command.</em>">Dijitalleşen hayat, zamanı <em>senin emrine verir.</em></h1>
+  <p class="sub" data-en="İNAL Digital builds digital assistant apps that take everyday work off your hands, from the football pitch to the farm.">İNAL Digital, gündelik işleri senin yerine halleden dijital asistan uygulamaları geliştirir. Futbol sahasından tarlaya kadar.</p>
+  <div class="ctas"><a class="btn pri" href="#urunler" data-en="Explore our apps">Uygulamaları keşfet</a><a class="btn" href="#video"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span data-en="Watch the launch film">Lansman filmini izle</span></a></div>
+  <div class="stage" aria-hidden="true">
+    <svg class="bigmark"><use href="#mark"/></svg>
+    <div class="phone"><img src="screen-phone.jpg" alt=""></div>
+    <div class="float f1"><img src="coach-icon.png" alt=""><div><b>Coach Board Pro</b><span data-en="Tactics board for coaches">Antrenörler için taktik tahtası</span><br><span class="chip ok">● Web</span></div></div>
+    <div class="float f2"><img src="tarim-icon.png" alt=""><div><b>Tarım Dilekçem</b><span data-en="Farm petitions, ready to print">Tarım dilekçeleri, çıktıya hazır</span><br><span class="chip beta">Google Play · Beta</span></div></div>
+  </div>
+</div></section>
+
+<section class="band" id="urunler"><div class="wrap">
+  <div class="eyebrow" data-en="Our apps">Uygulamalarımız</div>
+  <h2 data-en="Two assistants, one promise: your time back.">İki asistan, tek söz: zamanını sana geri vermek.</h2>
+
+  <article class="prod rv">
+    <div class="ptext">
+      <div class="phead"><img src="coach-icon.png" alt="Coach Board Pro ikonu"><div><h3>Coach Board Pro</h3><span class="chip ok">✓ <span data-en="Live on the web">Web’de yayında</span></span> <span class="chip soon" data-en="Android soon">Android yakında</span></div></div>
+      <p data-en="The tactics board for football coaches from U8 to U19. Draw a plan, press play and watch your team run it in 3D, with voice narration.">U8’den U19’a futbol antrenörleri için taktik tahtası. Planı çiz, oynat; takımının onu 3B sahada, sesli anlatımla oynadığını izle.</p>
+      <ul class="feats">
+        <li data-en="57 tactics, animated in 3D and narrated">57 taktik, 3B animasyon ve sesli anlatım</li>
+        <li data-en="69 drills inspired by La Masia, Ajax, Coerver and more">La Masia, Ajax, Coerver ve daha fazlasından esinlenen 69 egzersiz</li>
+        <li data-en="Session planner and pitch-side presentation mode">Antrenman planı ve sahada sunum modu</li>
+        <li data-en="Free, works offline, add it to your home screen">Ücretsiz, internetsiz çalışır, ana ekrana eklenir</li>
+      </ul>
+      <a class="btn pri" href="https://erenerdem19777-stack.github.io/antrenor-tahtasi/pro/" target="_blank" rel="noopener" data-en="Open Coach Board Pro">Coach Board Pro’yu aç</a>
+    </div>
+    <div class="shot"><img src="screen-tactics.jpg" alt="Coach Board Pro: 3B sahada kırmızı ve mavi takımla taktik animasyonu" loading="lazy"></div>
+  </article>
+
+  <article class="prod rev rv">
+    <div class="ptext">
+      <div class="phead"><img src="tarim-icon.png" alt="Tarım Dilekçem ikonu"><div><h3>Tarım Dilekçem</h3><span class="chip beta">Google Play · Beta</span> <span class="chip ok" data-en="100+ downloads">100+ indirme</span></div></div>
+      <p data-en="Your digital clerk for farm applications. Pick the form, fill in your details, and print a ready-to-sign petition, with no queues and no guesswork.">Çiftçinin dijital dilekçe asistanı. Başvuruyu seç, bilgilerini gir, imzaya hazır dilekçeni çıktı al. Sıra yok, “nasıl yazılır” derdi yok.</p>
+      <ul class="feats">
+        <li data-en="Ready-made petitions for farming and livestock applications">Tarım ve hayvancılık başvuruları için hazır dilekçeler</li>
+        <li data-en="New: “Bir Sürü Olsun” project application, petition and commitment in one printout">Yeni: “Bir Sürü Olsun Projesi” başvurusu, dilekçe ve taahhütname tek çıktıda</li>
+        <li data-en="Simple screens anyone can use">Herkesin kullanabileceği sade ekranlar</li>
+      </ul>
+      <a class="btn pri" href="https://play.google.com/store/search?q=Tar%C4%B1m%20Dilek%C3%A7em&amp;c=apps" target="_blank" rel="noopener" data-en="Get it on Google Play">Google Play’de aç</a>
+    </div>
+    <div class="tarimart" aria-hidden="true">
+      <span class="stamp" data-en="Ready to print">Çıktıya hazır</span>
+      <div class="doc"><b data-en="Application Petition">Başvuru Dilekçesi</b><i></i><i></i><i class="s"></i><i></i><i></i><i class="s"></i><div class="sig"><span></span><em data-en="Signature">İmza</em></div></div>
+      <img src="tarim-icon.png" alt="">
+    </div>
+  </article>
+
+  <div class="next rv"><div class="plus">+</div><div><h3 data-en="More assistants are on the way.">Yeni asistanlar yolda.</h3><p data-en="Every İNAL Digital app does one job and does it for you.">Her İNAL Digital uygulaması tek bir işi üstlenir ve senin yerine halleder.</p></div></div>
+</div></section>
+
+<section class="band" id="video"><div class="wrap">
+  <div class="eyebrow" data-en="Launch film">Lansman filmi</div>
+  <h2 data-en="Watch Coach Board Pro in 54 seconds.">Coach Board Pro’yu 54 saniyede izle.</h2>
+  <div class="vid rv"><video controls playsinline preload="metadata" poster="video-poster.jpg"><source src="launch.mp4" type="video/mp4"></video></div>
+</div></section>
+
+<section class="band vision" id="vizyon"><div class="wrap">
+  <div class="eyebrow" data-en="Our vision">Vizyonumuz</div>
+  <p class="quote rv" data-en-html="Technology should give you time, <em>not take it.</em>">Teknoloji zaman almamalı, <em>zaman kazandırmalı.</em></p>
+  <div class="pillars">
+    <div class="pill rv"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a3c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div><h3 data-en="It saves time">Zaman kazandırır</h3><p data-en="Work that takes hours becomes minutes: a tactic, a training plan, a petition.">Saatler süren işler dakikalara iner: bir taktik, bir antrenman planı, bir dilekçe.</p></div>
+    <div class="pill rv"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a3c" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h3 data-en="Easy for everyone">Herkes için kolay</h3><p data-en="No manuals. If you can use a phone, you can use our apps.">Kılavuz gerekmez. Telefon kullanan herkes uygulamalarımızı kullanabilir.</p></div>
+    <div class="pill rv"><div class="n"><svg viewBox="0 0 24 24" fill="none" stroke="#ff5a3c" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></div><h3 data-en="From Türkiye to the world">Türkiye’den dünyaya</h3><p data-en="Built in Türkiye, made for people everywhere.">Türkiye’de geliştirildi, her yerdeki insanlar için tasarlandı.</p></div>
+  </div>
+</div></section>
+
+<section class="cta"><div class="wrap">
+  <h2 data-en="Try Coach Board Pro free, right now.">Coach Board Pro’yu şimdi ücretsiz dene.</h2>
+  <a class="btn" href="https://erenerdem19777-stack.github.io/antrenor-tahtasi/pro/" target="_blank" rel="noopener" data-en="Open the app">Uygulamayı aç</a>
+</div></section>
+</main>
+
+<footer><div class="wrap">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span><b>İNAL</b><small>DIGITAL</small></span></a>
+  <span data-en="© 2026 İNAL Digital · Digital life puts time at your command.">© 2026 İNAL Digital · Dijitalleşen hayat, zamanı senin emrine verir.</span>
+</div></footer>
+
+<script>
+{
+const KEY='inal.lang';let lang='tr';
+try{const s=localStorage.getItem(KEY);if(s)lang=s;else lang=(navigator.language||'tr').toLowerCase().startsWith('tr')?'tr':'en'}catch(e){}
+const nodes=[...document.querySelectorAll('[data-en],[data-en-html]')];
+nodes.forEach(n=>{n.dataset.tr=n.dataset.enHtml!=null?n.innerHTML:n.textContent});
+function apply(){document.documentElement.lang=lang;nodes.forEach(n=>{if(n.dataset.enHtml!=null)n.innerHTML=lang==='en'?n.dataset.enHtml:n.dataset.tr;else n.textContent=lang==='en'?n.dataset.en:n.dataset.tr});const b=document.getElementById('lang');b.textContent=lang==='en'?'TR':'EN';b.setAttribute('aria-label',lang==='en'?'Türkçeye geç':'Switch to English')}
+document.getElementById('lang').addEventListener('click',()=>{lang=lang==='en'?'tr':'en';try{localStorage.setItem(KEY,lang)}catch(e){}apply()});
+apply();
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+}
+</script>
+</body>
+</html>
