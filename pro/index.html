@@ -163,8 +163,8 @@ pre.sum{white-space:pre-wrap;background:var(--p1);border:1px solid var(--ln);bor
 #eye{position:fixed;inset:0;z-index:300;background:#9cc6e8;display:none}#eye.on{display:block}#eye canvas{display:block;width:100%;height:100%;touch-action:none}
 #eye .etop{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:linear-gradient(rgba(7,18,13,.85),rgba(7,18,13,0))}
 #eye .etop .btn{background:rgba(7,18,13,.75)}#eye .etop .btn.on{background:var(--ac,#ff5a3c);color:#fff}#eye .ttl{color:#fff;font:700 20px "Barlow Condensed",Arial;margin-right:auto}
-#eye .epl{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;overflow-x:auto;padding:0 12px}#eye .epl button{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.7);color:#fff;font:700 15px Barlow,Arial}#eye .epl button.on{border-color:#ffd400;box-shadow:0 0 0 3px #ffd400}
-#eye .ecap{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:rgba(7,18,13,.82);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.4;display:none}#eye .ecap.on{display:block}#eye .ecap b{color:var(--ac,#ff5a3c);margin-right:6px}
+#eye .epl{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;overflow-x:auto;padding:0 12px}#eye .epl button{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7);color:#fff;font:700 13px Barlow,Arial;opacity:.9}#eye .epl button.on{border-color:#ffd400;box-shadow:0 0 0 3px #ffd400}
+#eye .ecap{position:absolute;left:50%;top:var(--ecap-top,64px);transform:translateX(-50%);width:max-content;max-width:min(620px,calc(100% - 20px));background:rgba(7,18,13,.72);color:#fff;border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.35;display:none;pointer-events:none}#eye .ecap.on{display:block}#eye .ecap b{color:var(--ac,#ff5a3c);margin-right:6px}
 #eye .eload{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:600 18px Barlow,Arial;background:#07120d}
 .vprog{height:10px;border-radius:6px;background:var(--p2,#173126);overflow:hidden;margin:14px 0 8px}.vprog i{display:block;height:100%;width:0;background:var(--ac,#ff5a3c);transition:width .3s}.vres{width:100%;border-radius:12px;background:#000;margin:8px 0 12px;max-height:60vh}
 .vag{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:10px}
@@ -1336,8 +1336,8 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  const pl=its.filter(i=>i.t!=='ball'),ballIt=its.find(i=>i.t==='ball');
  const b0=ballIt?posK(0,ballIt.id,ballIt):[52.5,34];
  let me=EYE&&EYE.last&&pl.find(i=>i.id===EYE.last)||[...pl].filter(i=>i.team==='A'&&!i.gk).sort((a,b)=>dist(posK(1,a.id,a),b0)-dist(posK(1,b.id,b),b0))[0]||pl[0];
- let mode='eye',playingE=true,t0=performance.now(),tAcc=0;const D=2600/S.speed,HOLD=1100/S.speed,CYC=D+HOLD;
- el.innerHTML=`<canvas></canvas><div class="etop"><span class="ttl">👁 ${esc(S.title||'Oyuncunun gözünden')}</span><button class="btn sm on" data-em="eye">Göz</button><button class="btn sm" data-em="back">Arkadan</button><button class="btn sm" data-em="tv">Yayın</button><button class="btn sm" id="eP">❚❚</button><button class="btn sm" id="eR">↺</button><button class="btn sm" id="eX">✕ Kapat</button></div><div class="ecap" id="eCap"></div><div class="epl" id="ePl"></div>`;
+ let mode='eye',playingE=true,t0=performance.now(),tAcc=0,voice=S.narr!==false,speaking=false,spokeK=-1;const D=2600/S.speed,HOLD=1100/S.speed,CYC=D+HOLD;
+ el.innerHTML=`<canvas></canvas><div class="etop"><span class="ttl">👁 ${esc(S.title||'Oyuncunun gözünden')}</span><button class="btn sm on" data-em="eye">Göz</button><button class="btn sm" data-em="back">Arkadan</button><button class="btn sm" data-em="tv">Yayın</button><button class="btn sm" id="eP">❚❚</button><button class="btn sm" id="eR">↺</button><button class="btn sm" id="eS" aria-label="Sesli anlatım">🔊</button><button class="btn sm" id="eX">✕ Kapat</button></div><div class="ecap" id="eCap"></div><div class="epl" id="ePl"></div>`;
  const cv=el.querySelector('canvas'),R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.shadowMap.enabled=true;
  const sc=new T.Scene();sc.background=new T.Color(0x9cc6e8);sc.fog=new T.Fog(0x9cc6e8,90,230);
  const cam=new T.PerspectiveCamera(70,1,0.1,400);
@@ -1379,19 +1379,21 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  const mark=()=>ePl.querySelectorAll('[data-ep]').forEach(b=>b.classList.toggle('on',b.dataset.ep===me.id));mark();
  ePl.onclick=e=>{const b=e.target.closest('[data-ep]');if(b){me=pl.find(i=>i.id===b.dataset.ep);mark();camInit=false}};
  el.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{mode=b.dataset.em;el.querySelectorAll('[data-em]').forEach(x=>x.classList.toggle('on',x===b));camInit=false});
- const eP=el.querySelector('#eP');eP.onclick=()=>{playingE=!playingE;eP.textContent=playingE?'❚❚':'▶';if(playingE)t0=performance.now()-tAcc};
- el.querySelector('#eR').onclick=()=>{tAcc=0;t0=performance.now();playingE=true;eP.textContent='❚❚'};
- let alive=true;const close=()=>{alive=false;EYE={last:me.id};R.dispose();el.classList.remove('on');el.innerHTML='';document.body.style.overflow=''};el.querySelector('#eX').onclick=close;
+ const eP=el.querySelector('#eP');eP.onclick=()=>{playingE=!playingE;eP.textContent=playingE?'❚❚':'▶';if(!playingE){try{speechSynthesis.cancel()}catch(e){}speaking=false}};
+ const eS=el.querySelector('#eS'),sSet=()=>{eS.textContent=voice?'🔊':'🔇';eS.classList.toggle('on',voice)};sSet();eS.onclick=()=>{voice=!voice;sSet();if(!voice){try{speechSynthesis.cancel()}catch(e){}speaking=false}};
+ const talk=t=>{if(!voice||!t||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';if(trVoice)u.voice=trVoice;u.rate=1;speaking=true;u.onend=u.onerror=()=>{speaking=false};speechSynthesis.speak(u);setTimeout(()=>{speaking=false},Math.min(15000,1500+t.length*90))}catch(e){speaking=false}};
+ el.querySelector('#eR').onclick=()=>{tAcc=0;spokeK=-1;lastCap=-1;playingE=true;eP.textContent='❚❚';try{speechSynthesis.cancel()}catch(e){}speaking=false};
+ let alive=true;const close=()=>{alive=false;try{speechSynthesis.cancel()}catch(e){}EYE={last:me.id};R.dispose();el.classList.remove('on');el.innerHTML='';document.body.style.overflow=''};el.querySelector('#eX').onclick=close;
  const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
  const DLS=[];for(let k=0;k<N-1;k++){const A={},B={};its.forEach(it=>{A[it.id]=posK(k,it.id,it);B[it.id]=posK(k+1,it.id,it)});DLS.push(stagger(A,B,its))}
  const at=(it,tt)=>{const c=Math.floor(tt/CYC),r=tt-c*CYC;const a=Math.min(c,N-1),b=Math.min(c+1,N-1);const dl=(DLS[a]&&DLS[a][it.id])||0,raw=r<HOLD||a===b?0:(r-HOLD)/D,f=a===b?0:ease(clamp((raw-dl)/(1-dl),0,1));const A=posK(a,it.id,it),B=posK(b,it.id,it);return[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]};
  const total=(N-1)*CYC+HOLD*1.5;let camInit=false,lastCap=-1;const cpos=new T.Vector3(),clook=new T.Vector3(),prev={};
  const capEl=el.querySelector('#eCap');
- const resize=()=>{const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?80:68;cam.updateProjectionMatrix()};resize();window.addEventListener('resize',resize);
+ const resize=()=>{const tb=el.querySelector('.etop');if(tb)el.style.setProperty('--ecap-top',(tb.offsetHeight+4)+'px');const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?80:68;cam.updateProjectionMatrix()};resize();window.addEventListener('resize',resize);
  let lt=performance.now();
  (function loop(now){if(!alive){window.removeEventListener('resize',resize);return}requestAnimationFrame(loop);const dt=Math.min(.1,(now-lt)/1000);lt=now;
-  if(playingE){tAcc=now-t0;if(tAcc>total){tAcc=total;playingE=false;eP.textContent='▶'}}
-  const kf=Math.min(N-1,Math.floor(tAcc/CYC)+((tAcc%CYC)>HOLD?1:0));if(kf!==lastCap){lastCap=kf;const nt=S.frames[kf]&&S.frames[kf].note;capEl.classList.toggle('on',!!nt);capEl.innerHTML=nt?`<b>Kare ${kf+1}</b>${esc(nt)}`:''}
+  if(playingE){const c=Math.floor(tAcc/CYC),r=tAcc-c*CYC,holdEnd=r>=HOLD-40&&r<HOLD;if(!(speaking&&holdEnd))tAcc+=dt*1000;if(tAcc>total&&!speaking){tAcc=total;playingE=false;eP.textContent='▶'}}
+  const kf=Math.min(N-1,Math.floor(tAcc/CYC)+((tAcc%CYC)>HOLD?1:0));if(kf!==lastCap){lastCap=kf;const nt=S.frames[kf]&&S.frames[kf].note;capEl.classList.toggle('on',!!nt);capEl.innerHTML=nt?`<b>Kare ${kf+1}</b>${esc(nt)}`:'';if(playingE&&kf!==spokeK){spokeK=kf;talk(nt)}}
   const bp=ballIt?at(ballIt,tAcc):[52.5,34];
   if(ball){const prevB=prev.ball||bp,sp=dist(prevB,bp)/Math.max(dt,1e-3);ball.position.set(bp[0],0.2+Math.min(1.2,sp*0.04),bp[1]);ball.rotation.x+=sp*dt*2;prev.ball=bp}
   for(const it of pl){const f=figs[it.id],p=at(it,tAcc),q=prev[it.id]||p,v=dist(p,q)/Math.max(dt,1e-3);prev[it.id]=p;f.G.position.set(p[0],0,p[1]);
