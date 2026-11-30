@@ -226,6 +226,25 @@ body.tv .cap{top:16px;right:auto;width:min(960px,calc(100% - 32px));font-size:cl
 body.tv .tvbug{top:auto;bottom:18px;left:18px}
 @media (max-width:600px){.cap{width:calc(100% - 20px);top:8px;font-size:13px;padding:8px 10px}}
 .tag.okul{background:var(--acc);color:#1d0702}.note2{font-size:13px;margin:0}
+
+/* phone: vertical pitch, touch zoom */
+body.vport .stage svg#pitch{aspect-ratio:76/113}
+body.tv.vport .stage svg#pitch{width:min(100vw,calc(100vh*76/113))}
+body.tv .zoom{display:flex;position:absolute;right:14px;top:50%;transform:translateY(-50%);z-index:3}
+body.tv .zoom #zFs{display:none}
+.zoom button{touch-action:manipulation}
+@media (max-width:600px){.zoom{display:flex!important;right:8px;top:8px}.zoom button{width:40px;height:40px}}
+body.tv.vport .tvbug{top:10px;bottom:auto;left:10px;font-size:15px}
+body.tv.vport .tvbug span{padding:7px 9px}
+body.tv.vport .tvbug .tt{font-size:12px;max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.tv.vport .hud{top:52px;left:10px;max-width:calc(100% - 70px)}
+body.tv.vport .hud div{font-size:11px;padding:4px 8px}
+@media (max-width:600px){.hud div{font-size:11px;padding:4px 8px}.hud{max-width:calc(100% - 64px)}}
+body.tv.vport .cap{top:auto;bottom:80px;width:calc(100% - 20px);font-size:14px}
+body.tv.vport .tvctl{right:50%;transform:translateX(50%);bottom:14px}
+body.tv.vport .zoom{top:52px;bottom:auto;transform:none;right:10px}
+.zhint{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(6,16,11,.85);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s;z-index:4}
+.zhint.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
@@ -289,7 +308,7 @@ body.tv .tvbug{top:auto;bottom:18px;left:18px}
         <svg id="pitch" viewBox="-4 -4 113 76" xmlns="http://www.w3.org/2000/svg"><g id="world"><g id="gPitch"></g><g id="gRadar" pointer-events="none"></g><g id="gDraw"></g><g id="gAuto" pointer-events="none"></g><g id="gItems"></g><g id="gTemp" pointer-events="none"></g></g></svg>
         <div class="hud" id="hud"></div>
         <div class="zoom"><button id="zIn" aria-label="Yakınlaş">+</button><button id="zOut" aria-label="Uzaklaş">−</button><button id="zFit" aria-label="Sığdır">⤢</button><button id="zFs" aria-label="Tam ekran"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
-        <div class="tvbug" id="tvbug"><span class="ta" contenteditable="true" spellcheck="false">EV</span><span class="sc" contenteditable="true" spellcheck="false">0 – 0</span><span class="tb" contenteditable="true" spellcheck="false">DEP</span><span class="tt" id="tvTitle"></span></div>
+        <div class="zhint" id="zhint">👆 İki parmakla yakınlaştır · çift dokun</div><div class="tvbug" id="tvbug"><span class="ta" contenteditable="true" spellcheck="false">EV</span><span class="sc" contenteditable="true" spellcheck="false">0 – 0</span><span class="tb" contenteditable="true" spellcheck="false">DEP</span><span class="tt" id="tvTitle"></span></div>
         <div class="cap" id="cap"></div>
         <div class="tvctl"><button id="tvPrev" aria-label="Önceki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button id="tvPlay" aria-label="Oynat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button><button id="tvNext" aria-label="Sonraki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button id="tvExit" aria-label="Yayından çık" style="font-size:20px">✕</button></div>
       </div>
@@ -390,7 +409,9 @@ const FORMS={5:['2-2','1-2-1','2-1-1'],7:['2-3-1','3-2-1','3-1-2','2-1-2-1'],8:[
 const NUMS={'5-4-1':[1,3,4,5,6,2,11,8,10,7,9],'4-5-1':[1,3,5,4,2,11,8,6,10,7,9],'3-4-2-1':[1,4,5,6,3,8,14,2,10,7,9],'4-3-1-2':[1,3,5,4,2,8,6,7,10,11,9],'4-2-2-2':[1,3,5,4,2,8,6,11,7,10,9],'3-4-1-2':[1,4,5,6,3,8,14,2,10,11,9],'4-3-3':[1,3,5,4,2,8,6,10,11,9,7],'4-4-2':[1,3,5,4,2,11,8,6,7,10,9],'4-2-3-1':[1,3,5,4,2,8,6,11,10,7,9],'3-5-2':[1,4,5,6,3,8,10,7,2,9,11],'3-4-3':[1,4,5,6,3,8,10,2,11,9,7],'5-3-2':[1,3,4,5,6,2,8,10,7,9,11],'4-1-4-1':[1,3,5,4,2,6,11,8,10,7,9],'4-4-1-1':[1,3,5,4,2,11,8,6,7,10,9]};
 function slots(f){const L=f.split('-').map(Number),n=L.length,out=[[4,34]];L.forEach((c,i)=>{const x=n===1?33:17+34*i/(n-1),m=c>=5?6:c===4?9:c===3?15:c===2?21:34;for(let j=0;j<c;j++)out.push([r2(x),c===1?34:r2(m+(68-2*m)*j/(c-1))])});return out}
 function teamItems(T,f){const nums=NUMS[f];return slots(f).map((p,i)=>({id:T+i,t:'p',team:T,gk:i===0,num:String(nums?nums[i]:i+1),name:'',x:T==='A'?p[0]:r2(105-p[0]),y:T==='A'?p[1]:r2(68-p[1])}))}
-const VIEWS={full:[-4,-4,113,76],half:[-4,-4,76,60],alan:[29,16,46,36]};
+const VIEWS={full:[-4,-4,113,76],half:[-4,-4,76,60],alan:[29,16,46,36],vfull:[-4,-4,76,113],valan:[16,30,36,46]};
+const EV=()=>document.body.classList.contains('vport')?(S.view==='full'?'vfull':S.view==='alan'?'valan':S.view):S.view;
+const ROT=()=>{const v=EV();return v==='half'||v==='vfull'||v==='valan'};
 
 const OLD=[
 {id:'kanat',t:'Kanat bindirmesi',topic:'Hücum',age:'U12+',a:'4-3-3',b:'4-4-2',d:'Sağ kanatta 2’ye 1: kanat oyuncusu içeri girip beki çeker, bek bindirip orta açar.',f:[
@@ -600,7 +621,7 @@ const S={items:[],draws:[],frames:[],cur:0,age:'U14',fa:'4-3-3',fb:'4-4-2',colA:
 let sel=null,U=[],R=[],playing=false,stopFlag=false;
 const svg=$('#pitch'),world=$('#world');
 const byId=id=>S.items.find(i=>i.id===id);
-const VR=()=>S.view==='half'?90:0;
+const VR=()=>ROT()?90:0;
 
 /* ---------- drawing primitives ---------- */
 const lum=h=>{const n=parseInt(h.slice(1),16);return(.299*(n>>16)+.587*(n>>8&255)+.114*(n&255))/255};
@@ -655,7 +676,7 @@ const body2=i=>`<g transform="${tf(i,i.x,i.y,0)}">${body(i)}</g>`;
 /* ---------- board rendering ---------- */
 const ORD={ladder:0,goal:0,cone:1,pole:1,man:1,p:2,j:2,ball:3};
 const vis=it=>!(it.t==='p'&&it.team==='B'&&!S.showB);
-function setVB(){const b=VIEWS[S.view],w=b[2]/S.z,h=b[3]/S.z,cx=b[0]+b[2]/2+S.px,cy=b[1]+b[3]/2+S.py;svg.setAttribute('viewBox',`${r2(cx-w/2)} ${r2(cy-h/2)} ${r2(w)} ${r2(h)}`);world.setAttribute('transform',S.view==='half'?'matrix(0 -1 1 0 0 105)':'')}
+function setVB(){const b=VIEWS[EV()],w=b[2]/S.z,h=b[3]/S.z,cx=b[0]+b[2]/2+S.px,cy=b[1]+b[3]/2+S.py;svg.setAttribute('viewBox',`${r2(cx-w/2)} ${r2(cy-h/2)} ${r2(w)} ${r2(h)}`);world.setAttribute('transform',ROT()?'matrix(0 -1 1 0 0 105)':'')}
 function renderItems(){const vr=VR();$('#gItems').innerHTML=S.items.filter(vis).sort((a,b)=>ORD[a.t]-ORD[b.t]).map(it=>itemSVG(it,sel&&sel.kind==='item'&&sel.id===it.id,vr)).join('')}
 function renderDraws(){const f=S.vf??S.cur,vr=VR();$('#gDraw').innerHTML=S.draws.filter(d=>d.f==null||!S.frames.length||d.f===f).map(d=>drawSVG(d,sel&&sel.kind==='draw'&&sel.id===d.id,0,vr)).join('')}
 function enrichFrames(){const fs=S.frames,out=[],st={};let prevO=null;
@@ -724,7 +745,7 @@ function renderInsp(){const box=$('#insp');
     $('#iDel').onclick=delSel}}
 function nextNum(T){const n=S.items.filter(i=>i.t==='p'&&i.team===T).map(i=>parseInt(i.num)||0);return String((n.length?Math.max(...n):0)+1)}
 function delSel(){if(!sel)return;pushUndo();if(sel.kind==='item'){S.items=S.items.filter(i=>i.id!==sel.id);S.frames.forEach(f=>delete f.pos[sel.id])}else S.draws=S.draws.filter(d=>d.id!==sel.id);sel=null;renderAll()}
-function viewCenter(){const v=svg.viewBox.baseVal;let c=[v.x+v.width/2,v.y+v.height/2];if(S.view==='half')c=[105-c[1],c[0]];return c}
+function viewCenter(){const v=svg.viewBox.baseVal;let c=[v.x+v.width/2,v.y+v.height/2];if(ROT())c=[105-c[1],c[0]];return c}
 function addItem(o){pushUndo();const c=viewCenter(),it={id:uid(),name:'',...o,x:r2(c[0]+(Math.random()*8-4)),y:r2(c[1]+(Math.random()*8-4))};if(o.t==='p')it.num=o.gk?'1':nextNum(o.team);if(o.t==='j')it.num='J';if(o.team==='B')S.showB=true;S.items.push(it);S.frames.forEach(f=>f.pos[it.id]=[it.x,it.y]);sel={kind:'item',id:it.id};renderAll()}
 function cleanFrames(){const ids=new Set(S.items.map(i=>i.id));S.frames.forEach(f=>{for(const k in f.pos)if(!ids.has(k))delete f.pos[k]})}
 function setTeam(T,f){if(T==='A')S.fa=f;else S.fb=f;S.items=S.items.filter(i=>!(i.t==='p'&&i.team===T));const arr=teamItems(T,f);S.items.push(...arr);cleanFrames();S.frames.forEach(fr=>arr.forEach(a=>fr.pos[a.id]=[a.x,a.y]))}
@@ -750,10 +771,11 @@ function actions(a,b,note){const A=posAt(a),B=b!=null?posAt(b):null,pl=S.items.f
   if(!B&&!Object.keys(res).length){for(const ball of bl){let best=null,bd=2.8;for(const i of pl){const d=dist(A[i.id],A[ball.id]);if(d<bd){bd=d;best=i}}if(best&&best.team==='A')res[best.id]='topla'}}
   return res}
 function spot(res){const g=$('#gItems');renderItems();const ids=Object.keys(res);g.classList.toggle('focus',ids.length>0);
-  for(const id of ids){const it=byId(id),el=document.getElementById('it-'+id);if(!it||!el)continue;el.classList.add('act');const c=pcol(it);
+  for(const id of ids){const it=byId(id),el=document.getElementById('it-'+id);if(!it||!el)continue;el.classList.add('act');g.appendChild(el);const c=pcol(it);
     el.insertAdjacentHTML('afterbegin',`<ellipse cy="1.6" rx="4.2" ry="1.7" fill="${c}" fill-opacity=".35"/><circle r="3" fill="none" stroke="#fff" stroke-width=".38"><animate attributeName="r" values="2.6;3.8;2.6" dur="1.1s" repeatCount="indefinite"/><animate attributeName="stroke-opacity" values="1;.25;1" dur="1.1s" repeatCount="indefinite"/></circle>`);
     const txt=`${it.num}${res[id]?' · '+res[id]:''}`,w=r2(txt.length*.86+1.6);
     el.insertAdjacentHTML('beforeend',`<g transform="translate(0 -4.6)"><rect x="${-w/2}" y="-1.35" width="${w}" height="2.3" rx=".7" fill="${c}" stroke="#fff" stroke-width=".15"/><text y=".05" text-anchor="middle" dominant-baseline="central" font-family="Barlow Condensed,Arial Narrow,sans-serif" font-weight="700" font-size="1.55" fill="${lum(c)>.62?'#0b1a12':'#fff'}">${esc(txt)}</text></g>`)}
+  S.items.filter(i=>i.t==='ball').forEach(i=>{const e=document.getElementById('it-'+i.id);e&&g.appendChild(e)});
   return ids.filter(id=>res[id]).map(id=>`${byId(id).num} ${res[id]}`)}
 function caption(t,k,acts){const c=$('#cap');if(!t&&!(acts&&acts.length)){c.classList.remove('on');return}c.innerHTML=`<b>${k!=null?'Kare '+(k+1):''}</b>${esc(t||'')}${acts&&acts.length?`<span class="acts2">Kırmızı takım: ${acts.map(esc).join(' · ')}</span>`:''}`;c.classList.add('on')}
 function place(Pm){const vr=VR();for(const it of S.items){const el=document.getElementById('it-'+it.id);if(el&&Pm[it.id])el.setAttribute('transform',tf(it,Pm[it.id][0],Pm[it.id][1],vr))}}
@@ -800,6 +822,30 @@ svg.addEventListener('pointermove',e=>{if(!drag)return;const p=pt(e);
   else if(drag.type==='draw'||drag.tmp){const t=drag.tmp;if(t.k==='run'||t.k==='pen'){if(dist(t.p[t.p.length-1],p)>.7)t.p.push(p)}else t.p[1]=p;$('#gTemp').innerHTML=drawSVG(t,0,1,VR())}});
 const endDrag=()=>{if(drag&&drag.tmp){const t=drag.tmp,a=t.p[0],b=t.p[t.p.length-1];if(t.p.length>1&&dist(a,b)>1.2){pushUndo();if(t.k==='run'||t.k==='pen')t.p=simplify(t.p);S.draws.push(t);renderDraws();renderAuto()}$('#gTemp').innerHTML=''}if(drag&&drag.moved)renderAll();drag=null};
 svg.addEventListener('pointerup',endDrag);svg.addEventListener('pointercancel',endDrag);
+/* ---- phone: orientation + touch zoom/pan ---- */
+(function(){
+ const isVP=()=>innerWidth<820&&innerHeight>innerWidth*1.15;
+ function orient(){const v=isVP();if(v!==document.body.classList.contains('vport')){document.body.classList.toggle('vport',v);S.px=S.py=0;S.z=1;try{renderAll()}catch(e){try{setVB()}catch(_){}}}}
+ addEventListener('resize',orient);addEventListener('orientationchange',()=>setTimeout(orient,250));orient();
+ const tp=new Map();let pinch=null,pan=null,tap=null,lastTap=0;
+ const watch=()=>S.tilt||document.body.classList.contains('tv');
+ function clampPan(){const b=VIEWS[EV()],mx=b[2]/2*(1-1/S.z),my=b[3]/2*(1-1/S.z);S.px=clamp(S.px,-mx,mx);S.py=clamp(S.py,-my,my)}
+ function vbAt(cx,cy,z,px,py){const b=VIEWS[EV()],r=svg.getBoundingClientRect(),w=b[2]/z,h=b[3]/z,c0=b[0]+b[2]/2+px,c1=b[1]+b[3]/2+py;return[c0-w/2+(cx-r.left)/r.width*w,c1-h/2+(cy-r.top)/r.height*h]}
+ function setAt(P,cx,cy){const b=VIEWS[EV()],r=svg.getBoundingClientRect(),w=b[2]/S.z,h=b[3]/S.z;S.px=P[0]-(cx-r.left)/r.width*w+w/2-(b[0]+b[2]/2);S.py=P[1]-(cy-r.top)/r.height*h+h/2-(b[1]+b[3]/2);if(S.z<=1){S.px=S.py=0}clampPan();setVB()}
+ function hint(){const h=$('#zhint');if(!h||hint.done)return;hint.done=1;h.classList.add('on');setTimeout(()=>h.classList.remove('on'),3200)}
+ svg.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;tp.set(e.pointerId,[e.clientX,e.clientY]);const w=watch();
+  if(tp.size>=2){const [a,b]=[...tp.values()],mx=(a[0]+b[0])/2,my=(a[1]+b[1])/2;pinch={d:Math.hypot(a[0]-b[0],a[1]-b[1])||1,z:S.z,P:vbAt(mx,my,S.z,S.px,S.py)};pan=null;tap=null;drag=null;$('#gTemp')&&($('#gTemp').innerHTML='');e.stopImmediatePropagation();e.preventDefault();return}
+  if(w){tap={x:e.clientX,y:e.clientY,t:Date.now()};pan={sx:e.clientX,sy:e.clientY,px:S.px,py:S.py};try{svg.setPointerCapture(e.pointerId)}catch(_){}e.stopImmediatePropagation();e.preventDefault()}},true);
+ svg.addEventListener('pointermove',e=>{if(e.pointerType!=='touch'||!tp.has(e.pointerId))return;tp.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pinch&&tp.size>=2){const [a,b]=[...tp.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);S.z=clamp(pinch.z*d/pinch.d,1,4);setAt(pinch.P,(a[0]+b[0])/2,(a[1]+b[1])/2);e.stopImmediatePropagation();return}
+  if(pan&&watch()){if(tap&&Math.hypot(e.clientX-tap.x,e.clientY-tap.y)>10)tap=null;if(S.z>1){const v=svg.viewBox.baseVal,sc=Math.max(v.width/svg.clientWidth,v.height/svg.clientHeight);S.px=pan.px-(e.clientX-pan.sx)*sc;S.py=pan.py-(e.clientY-pan.sy)*sc;clampPan();setVB()}e.stopImmediatePropagation()}},true);
+ const up=e=>{if(e.pointerType!=='touch')return;tp.delete(e.pointerId);if(tp.size<2)pinch=null;
+  if(tap&&watch()&&e.type==='pointerup'&&Date.now()-tap.t<300){const now=Date.now();if(now-lastTap<320){if(S.z>1){S.z=1;S.px=S.py=0;setVB()}else{const P=vbAt(e.clientX,e.clientY,S.z,S.px,S.py);S.z=2.2;setAt(P,e.clientX,e.clientY)}lastTap=0}else lastTap=now}
+  if(!tp.size){pan=null;tap=null}};
+ svg.addEventListener('pointerup',up,true);svg.addEventListener('pointercancel',up,true);
+ const obs=new MutationObserver(()=>{if(document.body.classList.contains('tv')&&matchMedia('(pointer:coarse)').matches)hint()});obs.observe(document.body,{attributes:true,attributeFilter:['class']});
+})();
+
 function simplify(p){if(p.length<4)return p;const o=[p[0]];for(const q of p)if(dist(q,o[o.length-1])>1.6)o.push(q);if(o[o.length-1]!==p[p.length-1])o.push(p[p.length-1]);return o}
 function eraseAt(gi,gd){if(gi){pushUndo();const id=gi.dataset.id;S.items=S.items.filter(i=>i.id!==id);S.frames.forEach(f=>delete f.pos[id]);renderAll()}else if(gd){pushUndo();S.draws=S.draws.filter(d=>d.id!==gd.dataset.did);renderAll()}}
 svg.addEventListener('dblclick',e=>{const gi=e.target.closest('.it');if(!gi)return;sel={kind:'item',id:gi.dataset.id};renderItems();renderInsp();setTimeout(()=>$('#iName')?.focus(),30)});
