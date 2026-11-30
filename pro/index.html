@@ -160,6 +160,12 @@ pre.sum{white-space:pre-wrap;background:var(--p1);border:1px solid var(--ln);bor
 .ancols button{width:34px;height:34px;border-radius:50%;border:3px solid transparent;padding:0}.ancols button.on{border-color:#fff}
 .anstops{display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin:10px auto;max-width:900px}.anstops .chip b{color:var(--ac,#ff5a3c)}.anstops .x{margin-left:6px;opacity:.6}.ancut{display:flex;align-items:center;gap:6px;font-size:13px}
 @media (max-width:600px){.nav button{font-size:14px;padding:9px 4px}.antools button{min-width:52px}}
+#eye{position:fixed;inset:0;z-index:300;background:#9cc6e8;display:none}#eye.on{display:block}#eye canvas{display:block;width:100%;height:100%;touch-action:none}
+#eye .etop{position:absolute;left:0;right:0;top:0;padding:calc(10px + env(safe-area-inset-top)) 12px 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;background:linear-gradient(rgba(7,18,13,.85),rgba(7,18,13,0))}
+#eye .etop .btn{background:rgba(7,18,13,.75)}#eye .etop .btn.on{background:var(--ac,#ff5a3c);color:#fff}#eye .ttl{color:#fff;font:700 20px "Barlow Condensed",Arial;margin-right:auto}
+#eye .epl{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;overflow-x:auto;padding:0 12px}#eye .epl button{flex:none;width:40px;height:40px;border-radius:50%;border:2px solid rgba(255,255,255,.7);color:#fff;font:700 15px Barlow,Arial}#eye .epl button.on{border-color:#ffd400;box-shadow:0 0 0 3px #ffd400}
+#eye .ecap{position:absolute;left:50%;bottom:calc(64px + env(safe-area-inset-bottom));transform:translateX(-50%);width:min(760px,calc(100% - 24px));background:rgba(7,18,13,.82);color:#fff;border-radius:12px;padding:10px 14px;font-size:15px;line-height:1.4;display:none}#eye .ecap.on{display:block}#eye .ecap b{color:var(--ac,#ff5a3c);margin-right:6px}
+#eye .eload{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:600 18px Barlow,Arial;background:#07120d}
 .vprog{height:10px;border-radius:6px;background:var(--p2,#173126);overflow:hidden;margin:14px 0 8px}.vprog i{display:block;height:100%;width:0;background:var(--ac,#ff5a3c);transition:width .3s}.vres{width:100%;border-radius:12px;background:#000;margin:8px 0 12px;max-height:60vh}
 .vag{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:10px}
 .vac{background:var(--p1);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
@@ -351,6 +357,7 @@ body.tv.vport .zoom{top:52px;bottom:auto;transform:none;right:10px}
     <button class="btn" id="bOpen">Aç</button>
     <button class="btn" id="bShare">Paylaş</button>
     <button class="btn pri" id="bVid">🎬 Video</button>
+    <button class="btn" id="bEye">👁 Oyuncu gözü</button>
     <button class="btn" id="bPng">Görsel</button>
     <button class="btn danger" id="bClear">Temizle</button>
   </div>
@@ -363,7 +370,7 @@ body.tv.vport .zoom{top:52px;bottom:auto;transform:none;right:10px}
         <div class="zoom"><button id="zIn" aria-label="Yakınlaş">+</button><button id="zOut" aria-label="Uzaklaş">−</button><button id="zFit" aria-label="Sığdır">⤢</button><button id="zFs" aria-label="Tam ekran"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
         <div class="zhint" id="zhint">👆 İki parmakla yakınlaştır · çift dokun</div><div class="tvbug" id="tvbug"><span class="ta" contenteditable="true" spellcheck="false">EV</span><span class="sc" contenteditable="true" spellcheck="false">0 – 0</span><span class="tb" contenteditable="true" spellcheck="false">DEP</span><span class="tt" id="tvTitle"></span></div>
         <div class="cap" id="cap"></div>
-        <div class="tvctl"><button id="tvPrev" aria-label="Önceki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button id="tvPlay" aria-label="Oynat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button><button id="tvNext" aria-label="Sonraki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button id="tvMv" class="mvbtn" aria-label="Görünüm: Maç" title="Görünümü değiştir"><span class="mvseg"><span class="m1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3q-1 2-4 2T8 3z"/></svg>Maç</span><span class="m2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>Sade</span></span></button><button id="tvShare" aria-label="Link gönder" title="Link gönder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></button><button id="tvVid" aria-label="Video yap" title="WhatsApp için video yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></button><div class="mvtip" id="mvtip">Görünümü buradan değiştir<br><b>Maç</b> = futbolcular · <b>Sade</b> = yuvarlaklar</div><button id="tvExit" aria-label="Yayından çık" style="font-size:20px">✕</button></div>
+        <div class="tvctl"><button id="tvPrev" aria-label="Önceki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button id="tvPlay" aria-label="Oynat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button><button id="tvNext" aria-label="Sonraki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button id="tvMv" class="mvbtn" aria-label="Görünüm: Maç" title="Görünümü değiştir"><span class="mvseg"><span class="m1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3q-1 2-4 2T8 3z"/></svg>Maç</span><span class="m2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>Sade</span></span></button><button id="tvShare" aria-label="Link gönder" title="Link gönder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></button><button id="tvEye" aria-label="Oyuncunun gözünden" title="Oyuncunun gözünden izle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></button><button id="tvVid" aria-label="Video yap" title="WhatsApp için video yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></button><div class="mvtip" id="mvtip">Görünümü buradan değiştir<br><b>Maç</b> = futbolcular · <b>Sade</b> = yuvarlaklar</div><button id="tvExit" aria-label="Yayından çık" style="font-size:20px">✕</button></div>
       </div>
       <div class="tl">
         <button class="playb" id="bPlay" aria-label="Oynat"></button>
@@ -1223,7 +1230,7 @@ $('#colA').oninput=e=>{S.colA=e.target.value;renderItems();updateRadar();renderA
 $('#colA').onchange=$('#colB').onchange=()=>renderAll();
 $('#note').addEventListener('input',e=>{if(S.frames.length)S.frames[S.cur].note=e.target.value;else S.note=e.target.value;clearTimeout(saveT);saveT=setTimeout(()=>{store.set('atpPro.cur',ser());renderTimeline()},400)});
 $('#title').addEventListener('input',e=>{S.title=e.target.value;store.set('atpPro.cur',ser());$('#tvTitle').textContent=S.title||'Taktik analiz'});
-$('#bUndo').onclick=undo;$('#bRedo').onclick=redo;$('#bSave').onclick=saveBoard;$('#bOpen').onclick=openBoards;$('#bShare').onclick=share;$('#bVid').onclick=makeVideo;$('#tvShare').onclick=share;$('#tvVid').onclick=makeVideo;$('#bPng').onclick=exportPng;$('#bClear').onclick=clearMenu;
+$('#bUndo').onclick=undo;$('#bRedo').onclick=redo;$('#bSave').onclick=saveBoard;$('#bOpen').onclick=openBoards;$('#bShare').onclick=share;$('#bVid').onclick=makeVideo;$('#tvShare').onclick=share;$('#tvVid').onclick=makeVideo;$('#bEye').onclick=()=>eyeView();$('#tvEye').onclick=()=>eyeView();$('#bPng').onclick=exportPng;$('#bClear').onclick=clearMenu;
 $('#zIn').onclick=()=>zoom(1.3);$('#zOut').onclick=()=>zoom(1/1.3);$('#zFit').onclick=()=>{S.z=1;S.px=S.py=0;setVB()};
 $('#zFs').onclick=()=>{const s=$('#stage');try{document.fullscreenElement?document.exitFullscreen():s.requestFullscreen().catch(()=>toast('Tam ekran bu görünümde açılamıyor; TV yayınını dene.'))}catch(e){toast('Tam ekran desteklenmiyor')}};
 const CH=['Yüksek pres','Sahte 9','Kısa korner','Gegenpressing','Düşük blok 5-4-1','Rakip 3-5-2','Radar aç'];
@@ -1306,6 +1313,80 @@ async function anRecord(withMic){if(anRec)return;const mime=pickMime(),cv=docume
  if(cancel)return toast('Analiz videosu iptal edildi');
  const type=mime.split(';')[0],ext=type==='video/mp4'?'mp4':'webm',blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob),fname=(AN.name||'mac')+'-analiz.'+ext,file=new File([blob],fname,{type}),canFile=!!(navigator.canShare&&navigator.canShare({files:[file]}));
  openModal(`<h2>Analiz videosu hazır</h2><video class="vres" src="${url}" controls playsinline></video><p class="mut">${canFile?'“Gönder”e bas, WhatsApp’ı seç ve takım grubunu işaretle.':'Videoyu indir, sonra WhatsApp’tan gönder.'}</p><div class="acts">${canFile?'<button class="btn pri" id="anS">WhatsApp’a gönder</button>':''}<a class="btn${canFile?'':' pri'}" href="${url}" download="${fname}">İndir</a></div>`,()=>{if(canFile)$('#anS').onclick=async()=>{try{await navigator.share({files:[file],title:'Maç analizi',text:'Maç analizi · Coach Board Pro ile hazırlandı · inaldigital.com'})}catch(e){}}},true)}
+
+
+/* ---------- Oyuncunun gözünden (3B) ---------- */
+let EYE=null;
+async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya da animasyon aç.');stopPlay();
+ let el=$('#eye');if(!el){el=document.createElement('div');el.id='eye';document.body.appendChild(el)}
+ el.innerHTML=`<div class="eload">3B saha hazırlanıyor…</div>`;el.classList.add('on');document.body.style.overflow='hidden';
+ let T;try{T=await import('./vendor/three.min.js')}catch(e){el.classList.remove('on');document.body.style.overflow='';return toast('3B görünüm açılamadı. İnternet bağlantını kontrol et.')}
+ const PF=enrichFrames(),N=PF.length,its=S.items.filter(i=>vis(i)&&(i.t==='p'||i.t==='j'||i.t==='ball'));
+ const posK=(k,id,it)=>{const f=PF[k];return(f&&f.pos[id])||[it.x,it.y]};
+ const pl=its.filter(i=>i.t!=='ball'),ballIt=its.find(i=>i.t==='ball');
+ const b0=ballIt?posK(0,ballIt.id,ballIt):[52.5,34];
+ let me=EYE&&EYE.last&&pl.find(i=>i.id===EYE.last)||[...pl].filter(i=>i.team==='A'&&!i.gk).sort((a,b)=>dist(posK(1,a.id,a),b0)-dist(posK(1,b.id,b),b0))[0]||pl[0];
+ let mode='eye',playingE=true,t0=performance.now(),tAcc=0;const D=2300/S.speed,HOLD=1100/S.speed,CYC=D+HOLD;
+ el.innerHTML=`<canvas></canvas><div class="etop"><span class="ttl">👁 ${esc(S.title||'Oyuncunun gözünden')}</span><button class="btn sm on" data-em="eye">Göz</button><button class="btn sm" data-em="back">Arkadan</button><button class="btn sm" data-em="tv">Yayın</button><button class="btn sm" id="eP">❚❚</button><button class="btn sm" id="eR">↺</button><button class="btn sm" id="eX">✕ Kapat</button></div><div class="ecap" id="eCap"></div><div class="epl" id="ePl"></div>`;
+ const cv=el.querySelector('canvas'),R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.shadowMap.enabled=true;
+ const sc=new T.Scene();sc.background=new T.Color(0x9cc6e8);sc.fog=new T.Fog(0x9cc6e8,90,230);
+ const cam=new T.PerspectiveCamera(70,1,0.1,400);
+ sc.add(new T.HemisphereLight(0xdfefff,0x3a6b3a,1.1));const sun=new T.DirectionalLight(0xffffff,1.6);sun.position.set(30,60,-20);sun.castShadow=true;sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-70,right:70,top:50,bottom:-50,near:1,far:200});sun.target.position.set(52.5,0,34);sc.add(sun,sun.target);
+ // zemin
+ const pc=document.createElement('canvas');pc.width=2100;pc.height=1360;const g=pc.getContext('2d'),k=20;for(let i=0;i<14;i++){g.fillStyle=i%2?'#3f9a4f':'#378d47';g.fillRect(i*7.5*k,0,7.5*k,68*k)}
+ g.strokeStyle='rgba(255,255,255,.92)';g.lineWidth=0.12*k;const L=(x,y,w,h)=>g.strokeRect(x*k,y*k,w*k,h*k);L(0,0,105,68);g.beginPath();g.moveTo(52.5*k,0);g.lineTo(52.5*k,68*k);g.stroke();g.beginPath();g.arc(52.5*k,34*k,9.15*k,0,7);g.stroke();
+ L(0,13.84,16.5,40.32);L(88.5,13.84,16.5,40.32);L(0,24.84,5.5,18.32);L(99.5,24.84,5.5,18.32);g.fillStyle='#fff';[[11,34],[94,34],[52.5,34]].forEach(([x,y])=>{g.beginPath();g.arc(x*k,y*k,.25*k,0,7);g.fill()});
+ g.beginPath();g.arc(11*k,34*k,9.15*k,-0.93,0.93);g.stroke();g.beginPath();g.arc(94*k,34*k,9.15*k,Math.PI-0.93,Math.PI+0.93);g.stroke();
+ const tex=new T.CanvasTexture(pc);tex.anisotropy=8;tex.colorSpace=T.SRGBColorSpace;const pitch=new T.Mesh(new T.PlaneGeometry(105,68),new T.MeshLambertMaterial({map:tex}));pitch.rotation.x=-Math.PI/2;pitch.position.set(52.5,0,34);pitch.receiveShadow=true;sc.add(pitch);
+ const out=new T.Mesh(new T.PlaneGeometry(400,300),new T.MeshLambertMaterial({color:0x2f7a3e}));out.rotation.x=-Math.PI/2;out.position.set(52.5,-0.02,34);out.receiveShadow=true;sc.add(out);
+ // kaleler
+ const wm=new T.MeshLambertMaterial({color:0xffffff}),nm=new T.MeshBasicMaterial({color:0xffffff,transparent:true,opacity:.22,wireframe:true});
+ [0,105].forEach(gx=>{const G=new T.Group(),s=gx?1:-1;[-3.66,3.66].forEach(z=>{const p=new T.Mesh(new T.CylinderGeometry(.06,.06,2.44),wm);p.position.set(0,1.22,z);G.add(p)});const cb=new T.Mesh(new T.CylinderGeometry(.06,.06,7.32),wm);cb.rotation.x=Math.PI/2;cb.position.set(0,2.44,0);G.add(cb);const net=new T.Mesh(new T.BoxGeometry(2,2.44,7.32,6,6,18),nm);net.position.set(s*1,1.22,0);G.add(net);G.position.set(gx,0,34);sc.add(G)});
+ // reklam panoları ve tribün
+ const crowd=w=>{const q=document.createElement('canvas');q.width=1024;q.height=128;const x=q.getContext('2d');x.fillStyle='#4a5866';x.fillRect(0,0,1024,128);const cs=['#d94a3a','#2f6fd6','#f2f2f2','#f5c518','#2b2f36','#8fa3b5'];for(let i=0;i<2600;i++){x.fillStyle=cs[i%6];x.fillRect(Math.random()*1024,8+Math.random()*112,3,4)}const t=new T.CanvasTexture(q);t.wrapS=T.RepeatWrapping;t.repeat.set(w/40,1);t.colorSpace=T.SRGBColorSpace;return t};
+ const adc=document.createElement('canvas');adc.width=1024;adc.height=64;const ag=adc.getContext('2d');ag.fillStyle='#0b2a1b';ag.fillRect(0,0,1024,64);ag.fillStyle='#fff';ag.font='700 38px Barlow,Arial';ag.textBaseline='middle';ag.fillText('COACH BOARD PRO  ·  İNAL DIGITAL  ·  ',14,33);ag.fillStyle='#ff5a3c';ag.fillText('inaldigital.com',760,33);const adt=new T.CanvasTexture(adc);adt.wrapS=T.RepeatWrapping;adt.colorSpace=T.SRGBColorSpace;
+ [[52.5,-4,110,0],[52.5,72,110,Math.PI],[-5,34,74,Math.PI/2],[110,34,74,-Math.PI/2]].forEach(([x,z,w,r])=>{const t2=adt.clone();t2.needsUpdate=true;t2.repeat.set(w/14,1);const m=new T.Mesh(new T.PlaneGeometry(w,0.9),new T.MeshBasicMaterial({map:t2}));m.position.set(x,0.45,z);m.rotation.y=r;sc.add(m);const st=new T.Mesh(new T.BoxGeometry(w+8,5,10),new T.MeshLambertMaterial({map:crowd(w+8)}));st.position.set(x+(r===Math.PI/2?-9.5:r===-Math.PI/2?9.5:0),1.2,z+(r===0?-9.5:r===Math.PI?9.5:0));st.rotation.y=r;st.rotation.x=0;sc.add(st)});
+ // oyuncular
+ const skin=[0xf1c9a5,0xc68a5e,0x8d5a3b],dark=new T.MeshLambertMaterial({color:0x151a22}),sockW=new T.MeshLambertMaterial({color:0xf2f2f2});
+ const numTex=(n,c)=>{const q=document.createElement('canvas');q.width=q.height=128;const x=q.getContext('2d');x.fillStyle=c;x.beginPath();x.arc(64,64,54,0,7);x.fill();x.lineWidth=8;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='700 62px Barlow,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(n,64,68);const t=new T.CanvasTexture(q);t.colorSpace=T.SRGBColorSpace;return t};
+ const figs={};pl.forEach((it,i)=>{const col=pcol(it),cm=new T.MeshLambertMaterial({color:new T.Color(col)}),G=new T.Group();
+  const lg=[-0.11,0.11].map(z=>{const P=new T.Group();const th=new T.Mesh(new T.CylinderGeometry(.085,.07,.5),dark);th.position.y=-.25;const sh=new T.Mesh(new T.CylinderGeometry(.065,.05,.45),sockW);sh.position.y=-.72;P.add(th,sh);P.position.set(0,.95,z);G.add(P);return P});
+  const tor=new T.Mesh(new T.CylinderGeometry(.24,.2,.62,10),cm);tor.position.y=1.28;const sho=new T.Mesh(new T.SphereGeometry(.24,10,8),cm);sho.scale.set(1,.45,1.15);sho.position.y=1.56;
+  const hd=new T.Mesh(new T.SphereGeometry(.13,12,10),new T.MeshLambertMaterial({color:skin[i%3]}));hd.position.y=1.76;
+  const ar=[-0.3,0.3].map(z=>{const P=new T.Group();const a=new T.Mesh(new T.CylinderGeometry(.05,.045,.6),cm);a.position.y=-.3;P.add(a);P.position.set(0,1.55,z);G.add(P);return P});
+  G.add(tor,sho,hd);G.traverse(o=>{if(o.isMesh)o.castShadow=true});
+  const sp=new T.Sprite(new T.SpriteMaterial({map:numTex(it.num||'',col),depthTest:false}));sp.scale.set(.75,.75,1);sp.position.y=2.35;sp.renderOrder=5;G.add(sp);
+  sc.add(G);figs[it.id]={G,lg,ar,sp,yaw:0,ph:Math.random()*6}});
+ let ball=null;if(ballIt){ball=new T.Mesh(new T.SphereGeometry(.2,20,16),new T.MeshLambertMaterial({color:0xffffff}));ball.castShadow=true;sc.add(ball);const bs=new T.Sprite(new T.SpriteMaterial({map:numTex('⚽','#ff5a3c'),depthTest:false,transparent:true,opacity:0}));sc.add(bs)}
+ // seçim çubuğu
+ const ePl=el.querySelector('#ePl');ePl.innerHTML=pl.map(it=>`<button data-ep="${esc(it.id)}" style="background:${pcol(it)}">${esc(it.num||'')}</button>`).join('');
+ const mark=()=>ePl.querySelectorAll('[data-ep]').forEach(b=>b.classList.toggle('on',b.dataset.ep===me.id));mark();
+ ePl.onclick=e=>{const b=e.target.closest('[data-ep]');if(b){me=pl.find(i=>i.id===b.dataset.ep);mark();camInit=false}};
+ el.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{mode=b.dataset.em;el.querySelectorAll('[data-em]').forEach(x=>x.classList.toggle('on',x===b));camInit=false});
+ const eP=el.querySelector('#eP');eP.onclick=()=>{playingE=!playingE;eP.textContent=playingE?'❚❚':'▶';if(playingE)t0=performance.now()-tAcc};
+ el.querySelector('#eR').onclick=()=>{tAcc=0;t0=performance.now();playingE=true;eP.textContent='❚❚'};
+ let alive=true;const close=()=>{alive=false;EYE={last:me.id};R.dispose();el.classList.remove('on');el.innerHTML='';document.body.style.overflow=''};el.querySelector('#eX').onclick=close;
+ const ease=t=>t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;
+ const at=(it,tt)=>{const c=Math.floor(tt/CYC),r=tt-c*CYC;const a=Math.min(c,N-1),b=Math.min(c+1,N-1);const f=r<HOLD||a===b?0:ease((r-HOLD)/D);const A=posK(a,it.id,it),B=posK(b,it.id,it);return[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]};
+ const total=(N-1)*CYC+HOLD*1.5;let camInit=false,lastCap=-1;const cpos=new T.Vector3(),clook=new T.Vector3(),prev={};
+ const capEl=el.querySelector('#eCap');
+ const resize=()=>{const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?80:68;cam.updateProjectionMatrix()};resize();window.addEventListener('resize',resize);
+ let lt=performance.now();
+ (function loop(now){if(!alive){window.removeEventListener('resize',resize);return}requestAnimationFrame(loop);const dt=Math.min(.1,(now-lt)/1000);lt=now;
+  if(playingE){tAcc=now-t0;if(tAcc>total){tAcc=total;playingE=false;eP.textContent='▶'}}
+  const kf=Math.min(N-1,Math.floor(tAcc/CYC)+((tAcc%CYC)>HOLD?1:0));if(kf!==lastCap){lastCap=kf;const nt=S.frames[kf]&&S.frames[kf].note;capEl.classList.toggle('on',!!nt);capEl.innerHTML=nt?`<b>Kare ${kf+1}</b>${esc(nt)}`:''}
+  const bp=ballIt?at(ballIt,tAcc):[52.5,34];
+  if(ball){const prevB=prev.ball||bp,sp=dist(prevB,bp)/Math.max(dt,1e-3);ball.position.set(bp[0],0.2+Math.min(1.2,sp*0.04),bp[1]);ball.rotation.x+=sp*dt*2;prev.ball=bp}
+  for(const it of pl){const f=figs[it.id],p=at(it,tAcc),q=prev[it.id]||p,v=dist(p,q)/Math.max(dt,1e-3);prev[it.id]=p;f.G.position.set(p[0],0,p[1]);
+   const tgt=v>0.4?Math.atan2(-(p[1]-q[1]),p[0]-q[0]):Math.atan2(-(bp[1]-p[1]),bp[0]-p[0]);let d=tgt-f.yaw;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;f.yaw+=d*Math.min(1,dt*6);f.G.rotation.y=f.yaw;
+   const sw=Math.min(1,v/5);f.ph+=dt*(4+v*1.6);const a=Math.sin(f.ph)*0.8*sw;f.lg[0].rotation.z=a;f.lg[1].rotation.z=-a;f.ar[0].rotation.z=-a*.8;f.ar[1].rotation.z=a*.8;f.G.visible=!(mode==='eye'&&it.id===me.id);f.sp.visible=!(mode==='eye'&&it.id===me.id)}
+  const mp=at(me,tAcc),dir=new T.Vector2(bp[0]-mp[0],bp[1]-mp[1]);if(dir.length()<0.5)dir.set(me.team==='A'?1:-1,0);dir.normalize();
+  let P,Lk;if(mode==='eye'){P=new T.Vector3(mp[0],1.7,mp[1]);Lk=new T.Vector3(bp[0],dist(mp,bp)<6?0.3:1.2,bp[1])}
+  else if(mode==='back'){P=new T.Vector3(mp[0]-dir.x*7,4.2,mp[1]-dir.y*7);Lk=new T.Vector3((mp[0]+bp[0])/2,0.8,(mp[1]+bp[1])/2)}
+  else{P=new T.Vector3(clamp(bp[0],22,83),19,-12);Lk=new T.Vector3(clamp(bp[0],18,87),0,33)}
+  if(!camInit){cpos.copy(P);clook.copy(Lk);camInit=true}else{cpos.lerp(P,Math.min(1,dt*(mode==='eye'?8:3)));clook.lerp(Lk,Math.min(1,dt*(mode==='eye'?5:3)))}
+  cam.position.copy(cpos);cam.lookAt(clook);R.render(sc,cam)})(performance.now());
+}
 
 /* ---------- start ---------- */
 {const _LS=loadScenario,_LD=loadDrill;loadScenario=function(sc,a){_LS(sc,a);_srcMark('s',sc.id)};loadDrill=function(d,a){_LD(d,a);_srcMark('d',d.id)}}
