@@ -150,6 +150,7 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .big{font:700 52px/1 "Barlow Condensed";}
 pre.sum{white-space:pre-wrap;background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:12px;font:14px/1.5 Barlow,sans-serif;max-height:340px;overflow:auto;margin:10px 0}
 /* lessons */
+.vprog{height:10px;border-radius:6px;background:var(--p2,#173126);overflow:hidden;margin:14px 0 8px}.vprog i{display:block;height:100%;width:0;background:var(--ac,#ff5a3c);transition:width .3s}.vres{width:100%;border-radius:12px;background:#000;margin:8px 0 12px;max-height:60vh}
 .vag{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:10px}
 .vac{background:var(--p1);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .vth{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;border:0;padding:0;display:block;width:100%}
@@ -338,6 +339,7 @@ body.tv.vport .zoom{top:52px;bottom:auto;transform:none;right:10px}
     <button class="btn" id="bSave">Kaydet</button>
     <button class="btn" id="bOpen">Aç</button>
     <button class="btn" id="bShare">Paylaş</button>
+    <button class="btn pri" id="bVid">🎬 Video</button>
     <button class="btn" id="bPng">Görsel</button>
     <button class="btn danger" id="bClear">Temizle</button>
   </div>
@@ -350,7 +352,7 @@ body.tv.vport .zoom{top:52px;bottom:auto;transform:none;right:10px}
         <div class="zoom"><button id="zIn" aria-label="Yakınlaş">+</button><button id="zOut" aria-label="Uzaklaş">−</button><button id="zFit" aria-label="Sığdır">⤢</button><button id="zFs" aria-label="Tam ekran"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
         <div class="zhint" id="zhint">👆 İki parmakla yakınlaştır · çift dokun</div><div class="tvbug" id="tvbug"><span class="ta" contenteditable="true" spellcheck="false">EV</span><span class="sc" contenteditable="true" spellcheck="false">0 – 0</span><span class="tb" contenteditable="true" spellcheck="false">DEP</span><span class="tt" id="tvTitle"></span></div>
         <div class="cap" id="cap"></div>
-        <div class="tvctl"><button id="tvPrev" aria-label="Önceki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button id="tvPlay" aria-label="Oynat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button><button id="tvNext" aria-label="Sonraki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button id="tvMv" class="mvbtn" aria-label="Görünüm: Maç" title="Görünümü değiştir"><span class="mvseg"><span class="m1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3q-1 2-4 2T8 3z"/></svg>Maç</span><span class="m2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>Sade</span></span></button><div class="mvtip" id="mvtip">Görünümü buradan değiştir<br><b>Maç</b> = futbolcular · <b>Sade</b> = yuvarlaklar</div><button id="tvExit" aria-label="Yayından çık" style="font-size:20px">✕</button></div>
+        <div class="tvctl"><button id="tvPrev" aria-label="Önceki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button id="tvPlay" aria-label="Oynat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button><button id="tvNext" aria-label="Sonraki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button id="tvMv" class="mvbtn" aria-label="Görünüm: Maç" title="Görünümü değiştir"><span class="mvseg"><span class="m1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M8 3l-5 3 2 4 2-1v12h10V9l2 1 2-4-5-3q-1 2-4 2T8 3z"/></svg>Maç</span><span class="m2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor"/></svg>Sade</span></span></button><button id="tvShare" aria-label="Link gönder" title="Link gönder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></button><button id="tvVid" aria-label="Video yap" title="WhatsApp için video yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></button><div class="mvtip" id="mvtip">Görünümü buradan değiştir<br><b>Maç</b> = futbolcular · <b>Sade</b> = yuvarlaklar</div><button id="tvExit" aria-label="Yayından çık" style="font-size:20px">✕</button></div>
       </div>
       <div class="tl">
         <button class="playb" id="bPlay" aria-label="Oynat"></button>
@@ -965,9 +967,65 @@ function openBoards(){const L=store.get('atpPro.boards',[]);openModal(`<h2>Kayı
   $$('[data-ld]').forEach(b=>b.onclick=()=>{pushUndo();restore(L[+b.dataset.ld].data);closeModal()});
   $$('[data-rm]').forEach(b=>b.onclick=()=>{L.splice(+b.dataset.rm,1);store.set('atpPro.boards',L);openBoards()});
   $$('[data-sc]').forEach(b=>b.onclick=()=>{closeModal();loadScenario(SC.find(s=>s.id===b.dataset.sc))})})}
-function share(){const code=enc(ser());openModal(`<h2>Paylaş</h2><p class="mut">Bu kodu kopyalayıp WhatsApp ya da e-postayla gönder. Karşı taraf Antrenör Tahtası Pro’da “Paylaş → Kodu yükle” ile açar.</p><textarea id="shC" readonly rows="4">${esc(code)}</textarea><div class="acts"><button class="btn pri" id="shCopy">Kodu kopyala</button></div><h3 style="margin-top:18px">Kodu yükle</h3><textarea id="shIn" rows="3" placeholder="Gelen kodu buraya yapıştır"></textarea><div class="acts"><button class="btn" id="shLoad">Tahtaya yükle</button></div>`,()=>{
-  $('#shCopy').onclick=()=>copyText(code,'Paylaşım kodu kopyalandı');
-  $('#shLoad').onclick=()=>{try{pushUndo();if(restore(dec($('#shIn').value))){closeModal();toast('Taktik yüklendi')}else toast('Kod okunamadı')}catch(e){toast('Kod okunamadı')}}})}
+/* ---------- link paylaşımı ---------- */
+const APPBASE=()=>/^https?:$/.test(location.protocol)?location.origin+location.pathname:'https://inaldigital.com/app/';
+const b64u=u8=>{let t='';for(let i=0;i<u8.length;i+=8192)t+=String.fromCharCode.apply(null,u8.subarray(i,i+8192));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const ub64=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';const t=atob(s),u=new Uint8Array(t.length);for(let i=0;i<t.length;i++)u[i]=t.charCodeAt(i);return u};
+async function pack(str){try{if(window.CompressionStream){const st=new Blob([str]).stream().pipeThrough(new CompressionStream('deflate-raw'));return'z'+b64u(new Uint8Array(await new Response(st).arrayBuffer()))}}catch(e){}return'p'+b64u(new TextEncoder().encode(str))}
+async function unpack(s){const u=ub64(s.slice(1));if(s[0]==='z'){const st=new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return await new Response(st).text()}return new TextDecoder().decode(u)}
+function shortLink(k,id){return APPBASE()+'#'+k+'='+encodeURIComponent(id)}
+async function boardLink(){if(S.src&&JSON.stringify(S.frames)===S.src.sig&&S.items.length===S.src.n)return shortLink(S.src.k,S.src.id);return APPBASE()+'#t='+await pack(ser())}
+async function sendLink(url,title){const text=`${title?title+' · ':''}Coach Board Pro’da animasyonlu aç:`;
+ if(navigator.share){try{await navigator.share({title:title||'Coach Board Pro',text,url});return}catch(e){if(e&&e.name==='AbortError')return}}
+ openModal(`<h2>Link hazır</h2><p class="mut">Bu linke basan kişi${title?` “${esc(title)}”`:''} taktiğini kendi telefonunda animasyonlu olarak açar. Uygulama kurmaya gerek yok.</p><textarea readonly rows="3" id="lkT">${esc(url)}</textarea><div class="acts"><a class="btn pri" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text+' '+url)}">WhatsApp’ta gönder</a><button class="btn" id="lkC">Linki kopyala</button></div>`,()=>{$('#lkC').onclick=()=>copyText(url,'Link kopyalandı')})}
+async function share(){try{const url=await boardLink();sendLink(url,S.title||'')}catch(e){toast('Link oluşturulamadı')}}
+async function openShared(h){const m=h.match(/^(s|d|t)=(.+)$/);if(!m)return false;try{
+  if(m[1]==='s'){const sc=SC.find(x=>x.id===decodeURIComponent(m[2]));if(!sc)throw 0;loadScenario(sc,false)}
+  else if(m[1]==='d'){const d=DR.find(x=>x.id===decodeURIComponent(m[2]));if(!d)throw 0;loadDrill(d,false)}
+  else{if(!restore(JSON.parse(await unpack(m[2]))))throw 0;S.src=null}
+  history.replaceState(null,'','#taktik');go('taktik');document.body.classList.add('tv');renderAll();toast('Paylaşılan taktik açıldı. ▶ ile oynat.');return true}
+ catch(e){history.replaceState(null,'','#taktik');go('taktik');toast('Link açılamadı');return true}}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-sl]');if(!b)return;e.preventDefault();e.stopPropagation();const[k,id]=b.dataset.sl.split(':'),o=k==='s'?SC.find(x=>x.id===id):DR.find(x=>x.id===id);sendLink(shortLink(k,id),o?o.t:'')},true);
+
+/* ---------- WhatsApp için video ---------- */
+let REC=null;
+function svgBlobURL(w,h,part){const cl=svg.cloneNode(true);if(part==='bg'){[...cl.querySelectorAll('g[id]')].forEach(g=>{if(g.id!=='gPitch'&&g.id!=='world'&&!g.querySelector('#gPitch'))g.remove()})}else if(part==='fg'){const gp=cl.querySelector('#gPitch');if(gp)gp.innerHTML=''}cl.querySelectorAll('.ring,#gTemp').forEach(n=>n.remove());cl.querySelectorAll('[data-did] polyline').forEach(n=>n.remove());cl.insertBefore($('#gdefs').cloneNode(true),cl.firstChild);cl.setAttribute('width',w);cl.setAttribute('height',h);cl.removeAttribute('style');cl.setAttribute('xmlns','http://www.w3.org/2000/svg');
+ return URL.createObjectURL(new Blob([new XMLSerializer().serializeToString(cl)],{type:'image/svg+xml'}))}
+function loadImg(u){return new Promise((ok,no)=>{const i=new Image();i.onload=()=>ok(i);i.onerror=no;i.src=u})}
+function wrapText(x,t,maxW){const w=t.split(/\s+/),L=[];let c='';for(const s of w){const n=c?c+' '+s:s;if(x.measureText(n).width>maxW&&c){L.push(c);c=s}else c=n}if(c)L.push(c);return L}
+function vidChrome(x,W,H,top,ph,cap){x.fillStyle='#07120d';x.fillRect(0,0,W,top);x.fillRect(0,top+ph,W,H-top-ph);
+ x.fillStyle='#ff5a3c';x.fillRect(0,top-6,W,6);x.fillStyle='#fff';x.font='700 46px "Barlow Condensed",Arial';x.textBaseline='middle';x.fillText((S.title||'Taktik').slice(0,48),36,top/2);
+ x.font='600 24px Barlow,Arial';x.fillStyle='rgba(255,255,255,.7)';x.textAlign='right';x.fillText('COACH BOARD PRO',W-36,top/2);x.textAlign='left';
+ if(cap){x.font='500 34px Barlow,Arial';x.fillStyle='#fff';const L=wrapText(x,cap,W-72).slice(0,3);L.forEach((l,i)=>x.fillText(l,36,top+ph+46+i*44))}
+ x.font='600 22px Barlow,Arial';x.fillStyle='rgba(255,255,255,.55)';x.textAlign='right';x.fillText('inaldigital.com',W-36,H-26);x.textAlign='left'}
+function endCard(x,W,H){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#0b2a1b');g.addColorStop(1,'#07120d');x.fillStyle=g;x.fillRect(0,0,W,H);x.textAlign='center';x.textBaseline='middle';
+ x.fillStyle='#ff5a3c';x.font='700 40px Barlow,Arial';x.fillText('⚽',W/2,H/2-150);x.fillStyle='#fff';x.font='700 78px "Barlow Condensed",Arial';x.fillText('COACH BOARD PRO',W/2,H/2-60);
+ x.font='500 36px Barlow,Arial';x.fillStyle='rgba(255,255,255,.85)';x.fillText('Bu animasyon Coach Board Pro ile hazırlandı.',W/2,H/2+20);x.fillText('Ücretsiz dene:',W/2,H/2+80);
+ x.fillStyle='#ff5a3c';x.font='700 54px "Barlow Condensed",Arial';x.fillText('inaldigital.com',W/2,H/2+150);x.textAlign='left'}
+async function makeVideo(){if(REC)return;if(S.frames.length<2)return toast('Video için en az 2 kare gerekli. “+ Kare” ile ekle.');
+ const cv0=document.createElement('canvas');if(!window.MediaRecorder||!cv0.captureStream)return toast('Bu tarayıcı video kaydını desteklemiyor. Chrome ya da Safari’nin güncel sürümünü dene.');
+ const mime=['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}});if(!mime)return toast('Bu tarayıcı video kaydını desteklemiyor.');
+ stopPlay();await wait(300);
+ const vb=svg.viewBox.baseVal,W=1280,top=96,capH=170,sc=Math.min(W/vb.width,1500/vb.height),pw=Math.round(vb.width*sc),ph=Math.round(vb.height*sc),H=top+ph+capH+(top+ph+capH)%2,ox=Math.round((W-pw)/2);
+ const cv=cv0;cv.width=W;cv.height=H;const x=cv.getContext('2d');
+ let bg=null;{const u=svgBlobURL(pw,ph,'bg');try{bg=await loadImg(u)}catch(e){}}
+ const capText=()=>{const c=$('#cap');if(!c.classList.contains('on'))return'';const k=c.cloneNode(true);k.querySelectorAll('*').forEach(e=>e.append(e.tagName==='B'?' · ':' '));return k.textContent.replace(/\s+/g,' ').trim()};
+ const draw=async()=>{const u=svgBlobURL(pw,ph,bg?'fg':'');try{const im=await loadImg(u);x.fillStyle='#1f5c33';x.fillRect(0,top,W,ph);if(bg)x.drawImage(bg,ox,top,pw,ph);x.drawImage(im,ox,top,pw,ph)}catch(e){}finally{URL.revokeObjectURL(u)}vidChrome(x,W,H,top,ph,capText())};
+ await draw();
+ const stream=cv.captureStream(30),rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4500000}),chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ const done=new Promise(r=>rec.onstop=r);REC={cancel:false};const N=S.frames.length;
+ openModal(`<h2>🎬 Video hazırlanıyor</h2><p class="mut">Animasyon baştan sona oynatılıp kaydediliyor. Bitene kadar ekranı açık tut, uygulamadan çıkma.</p><div class="vprog"><i id="vpI"></i></div><p class="mut" id="vpT">Başlıyor…</p><div class="acts"><button class="btn" id="vpX">İptal</button></div>`,()=>{$('#vpX').onclick=()=>{REC.cancel=true;stopPlay()}});
+ const keep={narr:S.narr,loop:S.loop};S.narr=false;S.loop=false;
+ rec.start(500);let alive=true;(async()=>{while(alive){await draw();const k=S.vf??S.cur;const p=Math.min(100,Math.round((k+1)/N*92));const I=$('#vpI');if(I){I.style.width=p+'%';$('#vpT').textContent=`Kare ${Math.min(k+1,N)} / ${N}`}await wait(16)}})();
+ await wait(600);await playAll(0);alive=false;await wait(60);
+ if(!REC.cancel){await draw();await wait(900);endCard(x,W,H);const t0=Date.now();while(Date.now()-t0<2600){endCard(x,W,H);await wait(100)}}
+ rec.stop();await done;stream.getTracks().forEach(t=>t.stop());S.narr=keep.narr;S.loop=keep.loop;const cancelled=REC.cancel;REC=null;renderAll();
+ if(cancelled){closeModal();return toast('Video iptal edildi')}
+ const type=mime.split(';')[0],ext=type==='video/mp4'?'mp4':'webm',blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob),fname=((S.title||'taktik').toLocaleLowerCase('tr-TR').replace(/[^a-z0-9çğıöşü]+/gi,'-').replace(/^-|-$/g,'')||'taktik')+'.'+ext,file=new File([blob],fname,{type});
+ const canFile=!!(navigator.canShare&&navigator.canShare({files:[file]}));
+ openModal(`<h2>Video hazır</h2><video class="vres" src="${url}" controls playsinline></video><p class="mut">${canFile?'“Gönder”e bas, açılan listeden WhatsApp’ı seç ve takım grubunu işaretle.':'Videoyu indir, sonra WhatsApp’tan takım grubuna gönder.'}${ext==='webm'?' Not: Bu tarayıcı videoyu WebM biçiminde kaydetti, bazı telefonlarda WhatsApp bu biçimi açmayabilir.':''}</p><div class="acts">${canFile?'<button class="btn pri" id="vdS">WhatsApp’a gönder</button>':''}<a class="btn${canFile?'':' pri'}" href="${url}" download="${fname}">İndir</a><button class="btn" id="vdL">Link de gönder</button></div>`,()=>{
+  if(canFile)$('#vdS').onclick=async()=>{try{await navigator.share({files:[file],title:S.title||'Coach Board Pro',text:(S.title?S.title+' · ':'')+'Coach Board Pro ile hazırlandı · inaldigital.com'})}catch(e){}};
+  $('#vdL').onclick=share},true)}
 function exportPng(){const v=svg.viewBox.baseVal,cl=svg.cloneNode(true);cl.querySelectorAll('.ring,#gTemp').forEach(n=>n.remove());cl.querySelectorAll('[data-did] polyline').forEach(n=>n.remove());cl.insertBefore($('#gdefs').cloneNode(true),cl.firstChild);const W=2000,H=Math.round(W*v.height/v.width);cl.setAttribute('width',W);cl.setAttribute('height',H);cl.removeAttribute('style');
   const img=new Image();img.onload=()=>{try{const c=document.createElement('canvas');c.width=W;c.height=H;const x=c.getContext('2d');x.fillStyle='#1f5c33';x.fillRect(0,0,W,H);x.drawImage(img,0,0,W,H);if(S.title){x.fillStyle='rgba(6,16,11,.8)';x.fillRect(0,0,W,90);x.fillStyle='#fff';x.font='700 52px "Barlow Condensed",Arial';x.fillText(S.title,32,64)}const url=c.toDataURL('image/png');
     openModal(`<h2>Görsel hazır</h2><img class="expimg" src="${url}" alt="Taktik görseli"><p class="mut">Görsele sağ tıkla (telefonda uzun bas) ve “Resmi kaydet” de. İstersen panoya kopyala.</p><div class="acts"><button class="btn pri" id="cpImg">Görseli panoya kopyala</button></div>`,()=>{$('#cpImg').onclick=()=>c.toBlob(async b=>{try{await navigator.clipboard.write([new ClipboardItem({'image/png':b})]);toast('Görsel kopyalandı')}catch(e){toast('Kopyalanamadı; sağ tıkla kaydet.')}})})}catch(e){toast('Görsel oluşturulamadı')}};
@@ -978,6 +1036,7 @@ let BACK=null;const markBack=auto=>{if(auto&&!document.body.classList.contains('
 function loadScenario(sc,auto){markBack(auto);stopPlay();pushUndo();const F=framesOf(sc);S.age='U16';S.fa=F.fa;S.fb=F.fb;S.items=[];S.draws=[];S.frames=[];setTeam('A',F.fa);setTeam('B',F.fb);S.items.push({id:'ball',t:'ball',x:52.5,y:34});
   S.frames=F.pos.map((p,i)=>({pos:JSON.parse(JSON.stringify(p)),note:F.notes[i],act:F.acts[i]}));
   applyFrame(0);S.title=sc.t;S.view='full';S.z=1;S.px=S.py=0;S.showB=true;S.tilt=false;if(sc.radar)S.radar=true;sel=null;syncControls();go('taktik');renderAll();if(auto){cinema();setTimeout(()=>playAll(0),450)}}
+const _srcMark=(k,id)=>{S.src={k,id,sig:JSON.stringify(S.frames),n:S.items.length}};
 function loadDrill(dr,auto){markBack(auto);stopPlay();pushUndo();const A=drillAnimC(dr),off=p=>[r2(p[0]+32),r2(p[1]+19)];S.items=A.items.map(i=>({...i,x:r2(i.x+32),y:r2(i.y+19)}));S.draws=[];S.frames=A.frames.map((f,k)=>{const pos={};for(const id in f)pos[id]=off(f[id]);return{pos,note:A.notes[k]}});S.cur=0;applyFrame(0);S.title=dr.t;S.note='';S.view='alan';S.z=1;S.px=S.py=0;S.showB=true;S.tilt=false;sel=null;syncControls();go('taktik');renderAll();if(auto){cinema();setTimeout(()=>playAll(0),450)}else toast('Egzersiz tahtada; ▶ ile sesli oynat.')}
 /* mini animations */
 const MINI=new WeakMap(),DAC={},TAC={},LBLK={pass:'Pas',run:'Koşu',drib:'Top sürme'};
@@ -996,7 +1055,7 @@ function miniToggle(el){const d=MINI.get(el);if(!d||d.frames.length<2)return;if(
     if(k===n-1){if(now-t0>1200){k=0;t0=now;put(d.frames[0],null,0)}}else{put(d.frames[k],d.frames[k+1],Math.min(1,(now-t0)/dur));if(now-t0>dur+320){k++;t0=now}}requestAnimationFrame(step)};
   requestAnimationFrame(step)}
 function speak(text){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';if(trVoice)u.voice=trVoice;speechSynthesis.speak(u)}catch(e){toast('Bu tarayıcı sesli anlatımı desteklemiyor')}}
-const tcCard=s=>`<article class="dc lc"><div class="dg" data-mini data-tac="${s.id}"></div><div class="db"><div class="tags"><span class="tag">${esc(s.c)}</span><span class="tag">${esc(s.age||'U12+')}</span><span class="tag">${s.f.length} kare</span></div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="acts"><button class="btn sm pri" data-ls="${s.id}" data-play="1">▶ Sesli izle</button><button class="btn sm" data-ls="${s.id}">Tahtada aç</button>${GM[s.id]?`<button class="btn sm vid" data-gm="${s.id}">🎬 Gerçek maçta izle</button>`:''}</div></div></article>`;
+const tcCard=s=>`<article class="dc lc"><div class="dg" data-mini data-tac="${s.id}"></div><div class="db"><div class="tags"><span class="tag">${esc(s.c)}</span><span class="tag">${esc(s.age||'U12+')}</span><span class="tag">${s.f.length} kare</span></div><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p><div class="acts"><button class="btn sm pri" data-ls="${s.id}" data-play="1">▶ Sesli izle</button><button class="btn sm" data-ls="${s.id}">Tahtada aç</button><button class="btn sm" data-sl="s:${s.id}" title="Link gönder">📤 Gönder</button>${GM[s.id]?`<button class="btn sm vid" data-gm="${s.id}">🎬 Gerçek maçta izle</button>`:''}</div></div></article>`;
 const mountTac=root=>$$('[data-tac]',root).forEach(el=>mkMini(el,tacticAnimC(SC.find(s=>s.id===el.dataset.tac))));
 function openLib(c=''){let LC=c,LQ='';const draw=()=>{const q=LQ.toLocaleLowerCase('tr-TR'),L=SC.filter(s=>(!LC||s.c===LC)&&(!q||(s.t+' '+s.d+' '+s.c).toLocaleLowerCase('tr-TR').includes(q)));$('#libg').innerHTML=L.length?L.map(tcCard).join(''):'<div class="empty">Bu aramayla taktik yok.</div>';mountTac($('#libg'));$$('#libc [data-c2]').forEach(b=>b.classList.toggle('on',b.dataset.c2===LC));$('#libn').textContent=`${L.length} taktik`};
   openModal(`<h2>Taktik kütüphanesi · ${SC.length} taktik</h2><p class="mut">Önizlemeye dokun: sahada oynar. “Sesli izle” tahtada Türkçe anlatımla oynatır. <span id="libn"></span></p><input id="libq" placeholder="Taktik ara: pres, korner, bindirme, kontra…"><div class="chips" id="libc">${['',...CATS].map(x=>`<button class="chip" data-c2="${x}">${x||'Tümü'}${x?' · '+SC.filter(s=>s.c===x).length:''}</button>`).join('')}</div><div class="lg" id="libg"></div>`,()=>{$('#libq').oninput=e=>{LQ=e.target.value;draw()};$('#libc').onclick=e=>{const b=e.target.closest('[data-c2]');if(b){LC=b.dataset.c2;draw()}};draw()},true)}
@@ -1055,7 +1114,7 @@ const LF=Object.assign({a:0,s:'',q:'',o:''},store.get('atpPro.lf',{}));
 function renderLib(){$('#fage').innerHTML='<span>Yaş</span>'+AB.map((a,i)=>`<button class="chip ${LF.a===i?'on':''}" data-a="${i}">${a[0]}</button>`).join('');$('#fsk').innerHTML='<span>Beceri</span>'+['',...SK].map(s=>`<button class="chip ${LF.s===s?'on':''}" data-s="${s}">${s||'Tümü'}</button>`).join('');$('#fsrc').innerHTML='<span>Okul</span>'+['',...OKUL].map(o=>`<button class="chip ${LF.o===o?'on':''}" data-o="${o}" title="${esc(OKUL_D[o]||'Tüm okullar')}">${o||'Tümü'} · ${o?DR.filter(d=>d.o===o).length:DR.length}</button>`).join('');
   const[,lo,hi]=AB[LF.a],q=LF.q.toLocaleLowerCase('tr-TR');const L=DR.filter(d=>d.ages[1]>=lo&&d.ages[0]<=hi&&(!LF.s||d.sk===LF.s)&&(!LF.o||d.o===LF.o)&&(!q||(d.t+' '+d.d+' '+d.sk+' '+d.eq+' '+d.o).toLocaleLowerCase('tr-TR').includes(q)));
   $('#dcount').textContent=`${L.length} / ${DR.length} egzersiz · hepsi animasyonlu ve sesli`;
-  $('#dgrid').innerHTML=L.length?L.map(d=>`<article class="dc"><div class="dg" data-mini data-dd="${d.id}"></div><div class="db"><div class="tags">${d.o!=='Temel'?`<span class="tag okul" title="${esc(OKUL_D[d.o]||'')}">${esc(d.o)}</span>`:''}<span class="tag">${d.sk}</span><span class="tag">U${d.ages[0]}–U${d.ages[1]}</span></div><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p><div class="meta"><span>${d.dur} dk</span><span>${esc(d.pl)}</span><span>${esc(d.area)}</span><span class="dots" title="Yoğunluk">${'●'.repeat(d.int)}${'○'.repeat(3-d.int)}</span></div><div class="acts"><button class="btn sm pri" data-dplay="${d.id}">▶ Sesli izle</button><button class="btn sm" data-open="${d.id}">Detay</button><button class="btn sm" data-board="${d.id}">Tahtada aç</button><button class="btn sm" data-plan="${d.id}">+ Plan</button></div></div></article>`).join(''):'<div class="empty">Bu filtrelerle egzersiz yok. Yaş ya da beceri filtresini genişlet.</div>';
+  $('#dgrid').innerHTML=L.length?L.map(d=>`<article class="dc"><div class="dg" data-mini data-dd="${d.id}"></div><div class="db"><div class="tags">${d.o!=='Temel'?`<span class="tag okul" title="${esc(OKUL_D[d.o]||'')}">${esc(d.o)}</span>`:''}<span class="tag">${d.sk}</span><span class="tag">U${d.ages[0]}–U${d.ages[1]}</span></div><h3>${esc(d.t)}</h3><p>${esc(d.d)}</p><div class="meta"><span>${d.dur} dk</span><span>${esc(d.pl)}</span><span>${esc(d.area)}</span><span class="dots" title="Yoğunluk">${'●'.repeat(d.int)}${'○'.repeat(3-d.int)}</span></div><div class="acts"><button class="btn sm pri" data-dplay="${d.id}">▶ Sesli izle</button><button class="btn sm" data-open="${d.id}">Detay</button><button class="btn sm" data-board="${d.id}">Tahtada aç</button><button class="btn sm" data-plan="${d.id}">+ Plan</button><button class="btn sm" data-sl="d:${d.id}" title="Link gönder">📤 Gönder</button></div></div></article>`).join(''):'<div class="empty">Bu filtrelerle egzersiz yok. Yaş ya da beceri filtresini genişlet.</div>';
   $$('#dgrid [data-dd]').forEach(el=>mkMini(el,drillAnimC(DR.find(d=>d.id===el.dataset.dd))))}
 function drillModal(d){openModal(`<h2>${esc(d.t)}</h2><div class="tags" style="margin-bottom:12px">${d.o!=='Temel'?`<span class="tag okul">${esc(d.o)}</span>`:''}<span class="tag">${d.sk}</span><span class="tag">U${d.ages[0]}–U${d.ages[1]}</span><span class="tag">${d.dur} dk</span><span class="tag">${esc(d.pl)}</span><span class="tag">${esc(d.area)}</span></div><div class="pres"><div class="pdg" data-mini data-dr="${d.id}" id="ddg"></div><div><p>${esc(d.d)}</p><h3>Uygulama</h3><ol>${d.st.map(s=>`<li>${esc(s)}</li>`).join('')}</ol><h3>Koçluk noktaları</h3><ul>${d.kp.map(s=>`<li>${esc(s)}</li>`).join('')}</ul><h3>Varyasyon</h3><p>${esc(d.vr)}</p><p class="mut">Ekipman: ${esc(d.eq)}</p></div></div><div class="acts"><button class="btn" id="dSpk">Sesli anlat</button><button class="btn pri" data-dplay="${d.id}">▶ TV’de sesli izle</button><button class="btn pri" data-plan="${d.id}">+ Plana ekle</button></div>`,()=>{mkMini($('#ddg'),drillAnimC(d),true);$('#dSpk').onclick=()=>speak(`${d.t}. ${d.d} ${d.st.join(' ')} Koçluk noktaları: ${d.kp.join(' ')}`)},true)}
 document.addEventListener('click',e=>{const mn=e.target.closest('[data-mini]');if(mn){const tc=mn.dataset.tac,dd=mn.dataset.dd||mn.dataset.pd||mn.dataset.dr;closeModal();if(tc)loadScenario(SC.find(s=>s.id===tc),true);else if(dd)loadDrill(DR.find(d=>d.id===dd),true);return}
@@ -1114,7 +1173,7 @@ $('#lq').addEventListener('input',e=>{EF.q=e.target.value;renderLessons()});
 
 /* ---------- wiring ---------- */
 $('#nav').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
-window.addEventListener('hashchange',()=>go(location.hash.slice(1)));
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(/^(s|d|t)=/.test(h))openShared(h);else go(h)});
 $('#tools').addEventListener('click',e=>{const t=e.target.closest('[data-tool]'),c=e.target.closest('[data-col]');if(t){S.tool=t.dataset.tool;svg.style.cursor=S.tool==='sel'?'':'crosshair';renderTools()}if(c){S.col=c.dataset.col;renderTools();if(sel&&sel.kind==='draw'){const d=S.draws.find(x=>x.id===sel.id);if(d){pushUndo();d.c=S.col;renderDraws();renderInsp()}}}});
 $('#addg').addEventListener('click',e=>{const b=e.target.closest('[data-add]');if(b)addItem({...ADD[+b.dataset.add][1]})});
 $('#age').onchange=e=>{pushUndo();S.age=e.target.value;const sz=SIZE(S.age);if(!FORMS[sz].includes(S.fa))setTeam('A',FORMS[sz][0]);if(!FORMS[sz].includes(S.fb))setTeam('B',FORMS[sz][0]);syncControls();renderAll();toast(`${S.age}: ${sz}’e ${sz} formatı`)};
@@ -1136,7 +1195,7 @@ $('#colA').oninput=e=>{S.colA=e.target.value;renderItems();updateRadar();renderA
 $('#colA').onchange=$('#colB').onchange=()=>renderAll();
 $('#note').addEventListener('input',e=>{if(S.frames.length)S.frames[S.cur].note=e.target.value;else S.note=e.target.value;clearTimeout(saveT);saveT=setTimeout(()=>{store.set('atpPro.cur',ser());renderTimeline()},400)});
 $('#title').addEventListener('input',e=>{S.title=e.target.value;store.set('atpPro.cur',ser());$('#tvTitle').textContent=S.title||'Taktik analiz'});
-$('#bUndo').onclick=undo;$('#bRedo').onclick=redo;$('#bSave').onclick=saveBoard;$('#bOpen').onclick=openBoards;$('#bShare').onclick=share;$('#bPng').onclick=exportPng;$('#bClear').onclick=clearMenu;
+$('#bUndo').onclick=undo;$('#bRedo').onclick=redo;$('#bSave').onclick=saveBoard;$('#bOpen').onclick=openBoards;$('#bShare').onclick=share;$('#bVid').onclick=makeVideo;$('#tvShare').onclick=share;$('#tvVid').onclick=makeVideo;$('#bPng').onclick=exportPng;$('#bClear').onclick=clearMenu;
 $('#zIn').onclick=()=>zoom(1.3);$('#zOut').onclick=()=>zoom(1/1.3);$('#zFit').onclick=()=>{S.z=1;S.px=S.py=0;setVB()};
 $('#zFs').onclick=()=>{const s=$('#stage');try{document.fullscreenElement?document.exitFullscreen():s.requestFullscreen().catch(()=>toast('Tam ekran bu görünümde açılamıyor; TV yayınını dene.'))}catch(e){toast('Tam ekran desteklenmiyor')}};
 const CH=['Yüksek pres','Sahte 9','Kısa korner','Gegenpressing','Düşük blok 5-4-1','Rakip 3-5-2','Radar aç'];
@@ -1156,6 +1215,7 @@ document.addEventListener('keydown',e=>{if($('#mod').classList.contains('on')){i
   const m={v:'sel',p:'pass',r:'run',d:'drib',l:'line',b:'rect',e:'ell',k:'pen',t:'text',x:'erase'}[k];if(m){S.tool=m;svg.style.cursor=m==='sel'?'':'crosshair';renderTools()}});
 
 /* ---------- start ---------- */
+{const _LS=loadScenario,_LD=loadDrill;loadScenario=function(sc,a){_LS(sc,a);_srcMark('s',sc.id)};loadDrill=function(d,a){_LD(d,a);_srcMark('d',d.id)}}
 const H0=location.hash.slice(1);
 renderTools();renderAdd();renderLib();renderLessons();setPlayBtn();
 if(!restore(store.get('atpPro.cur',null))){loadScenario(SC[0],false);U=[]}else{const sc=SC.find(x=>x.t===S.title);if(sc&&S.frames.length===sc.f.length){loadScenario(sc,false);U=[]}}
@@ -1164,7 +1224,7 @@ syncControls();renderAll();
 if(!H0||H0==='taktik'){document.body.classList.add('tv');renderTimeline()}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){loadVoices()}
 bot(`Merhaba hocam! ${SC.length} taktik hazır. Ne yapmak istediğini yaz ya da söyle: “sahte 9”, “kanat pres tuzağı”, “rakip 5-4-1”. Taktik adını yazınca tahtada sesli oynatırım.`);
-go(H0||'taktik');
+if(/^(s|d|t)=/.test(H0))openShared(H0);else go(H0||'taktik');
 }
 </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
