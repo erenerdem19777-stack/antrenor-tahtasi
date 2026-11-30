@@ -150,7 +150,9 @@ label{font-size:13px;color:var(--mut);display:grid;gap:4px}
 .big{font:700 52px/1 "Barlow Condensed";}
 pre.sum{white-space:pre-wrap;background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:12px;font:14px/1.5 Barlow,sans-serif;max-height:340px;overflow:auto;margin:10px 0}
 /* lessons */
-.vprog{height:10px;border-radius:6px;background:var(--p2,#173126);overflow:hidden;margin:14px 0 8px}.vprog i{display:block;height:100%;width:0;background:var(--ac,#ff5a3c);transition:width .3s}.vres{width:100%;border-radius:12px;background:#000;margin:8px 0 12px;max-height:60vh}
+#recbar{position:fixed;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:200;width:min(520px,calc(100vw - 24px));background:rgba(9,24,17,.96);border:1px solid rgba(255,90,60,.5);border-radius:16px;padding:12px 14px;box-shadow:0 10px 40px rgba(0,0,0,.5);color:#fff}body.recording .tvctl,body.recording #zbtns{display:none!important}#recbar small{display:block}@media(max-width:700px){#recbar{padding:10px 12px}#recbar small{display:none}}
+#recbar .rbt{display:flex;gap:12px;align-items:center;flex-wrap:wrap}#recbar .vprog{margin:8px 0}#recbar .vcount{font-size:24px;margin:0 0 0 auto}#recbar .acts{margin:6px 0 4px}.rdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#ff3b30;margin-right:6px;animation:rdot 1s infinite}@keyframes rdot{50%{opacity:.25}}
+.vcount{font:700 40px 'Barlow Condensed',Arial;text-align:center;color:var(--ac,#ff5a3c);margin:6px 0}.vprog{height:10px;border-radius:6px;background:var(--p2,#173126);overflow:hidden;margin:14px 0 8px}.vprog i{display:block;height:100%;width:0;background:var(--ac,#ff5a3c);transition:width .3s}.vres{width:100%;border-radius:12px;background:#000;margin:8px 0 12px;max-height:60vh}
 .vag{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:10px}
 .vac{background:var(--p1);border:1px solid var(--ln);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
 .vth{position:relative;aspect-ratio:16/9;background:#000;cursor:pointer;border:0;padding:0;display:block;width:100%}
@@ -808,7 +810,8 @@ function delFrame(){if(!S.frames.length)return;pushUndo();S.frames.splice(S.cur,
 /* ---------- playback & voice ---------- */
 let trVoice=null;
 function loadVoices(){try{const v=speechSynthesis.getVoices();trVoice=v.find(x=>/^tr/i.test(x.lang))||null;$('#vstat').innerHTML=`<i></i>${trVoice?'Sesli anlatım hazır · Türkçe ses: '+esc(trVoice.name):v.length?'Sesli anlatım hazır · Türkçe ses bulunamadı, cihaz sesi kullanılacak':'Sesli anlatım hazır'}`}catch(e){$('#vstat').innerHTML='<i style="background:#ff8a75"></i>Bu tarayıcı sesli anlatımı desteklemiyor; notlar ekranda gösterilir.'}}
-function say(text,min){if(!text)return wait(min);if(!S.narr||!window.speechSynthesis)return wait(Math.max(min,Math.min(3200,700+text.length*22)/S.speed));
+let VMUL=1,SKIP=null;const skipWait=ms=>VMUL>1?new Promise(r=>{const t=setTimeout(r,ms);SKIP=()=>{clearTimeout(t);r()}}):wait(ms);
+function say(text,min){if(!text)return skipWait(min*VMUL);if(!S.narr||!window.speechSynthesis)return skipWait(Math.max(min,Math.min(3200,700+text.length*22)/S.speed)*VMUL);
   return new Promise(res=>{let done=false;const fin=()=>{if(!done){done=true;res()}};try{const u=new SpeechSynthesisUtterance(text);u.lang='tr-TR';if(trVoice)u.voice=trVoice;u.rate=Math.min(1.25,.95*Math.sqrt(S.speed));u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);setTimeout(fin,2500+text.length*95)}catch(e){fin()}})}
 /* red-team actor spotlight */
 function mentioned(note){const out=new Set();if(!note)return out;const re=/(\d{1,2})(?![\d,.\-–])/g;let m;while(m=re.exec(note)){const i=m.index,before=note[i-1]||' ',after=note.slice(i+m[1].length,i+m[1].length+12);if(/[\d,\-–]/.test(before))continue;if(/[’']y?[eaı] $/.test(note.slice(Math.max(0,i-5),i)))continue;if(/^’?y?e \d|^’?a \d|^\s*(m\b|m’|dk|dakika|saniye|kişi|metre)|^-\d/.test(after))continue;out.add(m[1])}return out}
@@ -1002,7 +1005,9 @@ function endCard(x,W,H){const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0
  x.fillStyle='#ff5a3c';x.font='700 40px Barlow,Arial';x.fillText('⚽',W/2,H/2-150);x.fillStyle='#fff';x.font='700 78px "Barlow Condensed",Arial';x.fillText('COACH BOARD PRO',W/2,H/2-60);
  x.font='500 36px Barlow,Arial';x.fillStyle='rgba(255,255,255,.85)';x.fillText('Bu animasyon Coach Board Pro ile hazırlandı.',W/2,H/2+20);x.fillText('Ücretsiz dene:',W/2,H/2+80);
  x.fillStyle='#ff5a3c';x.font='700 54px "Barlow Condensed",Arial';x.fillText('inaldigital.com',W/2,H/2+150);x.textAlign='left'}
-async function makeVideo(){if(REC)return;if(S.frames.length<2)return toast('Video için en az 2 kare gerekli. “+ Kare” ile ekle.');
+function makeVideo(){if(REC)return;if(S.frames.length<2)return toast('Video için en az 2 kare gerekli. “+ Kare” ile ekle.');
+ openModal(`<h2>🎬 WhatsApp için video</h2><p class="mut">Animasyon baştan sona oynatılır ve video olarak kaydedilir. İstersen her kareyi kendi sesinle anlat: oyuncuların hocalarının sesini duyar.</p><div class="blist"><div><span><b>🎙️ Kendi sesimle anlatayım</b><br><small class="mut">Her karede bekler; anlatman bitince “Sonraki kare”ye bas.</small></span><button class="btn pri" id="mvMic">Başla</button></div><div><span><b>📝 Yazılı açıklamalarla</b><br><small class="mut">Kare açıklamaları videonun altında yazı olarak çıkar.</small></span><button class="btn" id="mvTxt">Başla</button></div></div>`,()=>{$('#mvMic').onclick=()=>recordVideo(true);$('#mvTxt').onclick=()=>recordVideo(false)})}
+async function recordVideo(withMic){let mic=null;if(withMic){try{mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true}})}catch(e){toast('Mikrofona izin verilmedi, yazılı açıklamalarla devam ediliyor');withMic=false}}
  const cv0=document.createElement('canvas');if(!window.MediaRecorder||!cv0.captureStream)return toast('Bu tarayıcı video kaydını desteklemiyor. Chrome ya da Safari’nin güncel sürümünü dene.');
  const mime=['video/mp4;codecs=avc1.42E01E','video/mp4;codecs=avc1','video/mp4','video/webm;codecs=vp9','video/webm'].find(t=>{try{return MediaRecorder.isTypeSupported(t)}catch(e){return false}});if(!mime)return toast('Bu tarayıcı video kaydını desteklemiyor.');
  stopPlay();await wait(300);
@@ -1012,14 +1017,15 @@ async function makeVideo(){if(REC)return;if(S.frames.length<2)return toast('Vide
  const capText=()=>{const c=$('#cap');if(!c.classList.contains('on'))return'';const k=c.cloneNode(true);k.querySelectorAll('*').forEach(e=>e.append(e.tagName==='B'?' · ':' '));return k.textContent.replace(/\s+/g,' ').trim()};
  const draw=async()=>{const u=svgBlobURL(pw,ph,bg?'fg':'');try{const im=await loadImg(u);x.fillStyle='#1f5c33';x.fillRect(0,top,W,ph);if(bg)x.drawImage(bg,ox,top,pw,ph);x.drawImage(im,ox,top,pw,ph)}catch(e){}finally{URL.revokeObjectURL(u)}vidChrome(x,W,H,top,ph,capText())};
  await draw();
- const stream=cv.captureStream(30),rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4500000}),chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+ const stream=cv.captureStream(30);if(mic)mic.getAudioTracks().forEach(t=>stream.addTrack(t));const rec=new MediaRecorder(stream,{mimeType:mime,videoBitsPerSecond:4500000}),chunks=[];rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
  const done=new Promise(r=>rec.onstop=r);REC={cancel:false};const N=S.frames.length;
- openModal(`<h2>🎬 Video hazırlanıyor</h2><p class="mut">Animasyon baştan sona oynatılıp kaydediliyor. Bitene kadar ekranı açık tut, uygulamadan çıkma.</p><div class="vprog"><i id="vpI"></i></div><p class="mut" id="vpT">Başlıyor…</p><div class="acts"><button class="btn" id="vpX">İptal</button></div>`,()=>{$('#vpX').onclick=()=>{REC.cancel=true;stopPlay()}});
+ closeModal();const RB=document.createElement('div');RB.id='recbar';RB.innerHTML=`<div class="rbt"><b><i class="rdot"></i>Kayıt</b><span id="vpT">Başlıyor…</span>${withMic?'<span class="vcount" id="vpC">3</span>':''}</div><div class="vprog"><i id="vpI"></i></div><div class="acts">${withMic?'<button class="btn pri" id="vpN">⏭ Sonraki kare</button>':''}<button class="btn" id="vpX">İptal</button></div><small class="mut">Ekranı açık tut, uygulamadan çıkma.</small>`;document.body.appendChild(RB);document.body.classList.add('recording');$('#vpX').onclick=()=>{REC.cancel=true;stopPlay();if(SKIP)SKIP()};if(withMic)$('#vpN').onclick=()=>{if(SKIP)SKIP()};
+ if(withMic){for(const n of[3,2,1]){$('#vpC').textContent=n;await wait(800)}$('#vpC').textContent='🎙️ Konuş';VMUL=4}
  const keep={narr:S.narr,loop:S.loop};S.narr=false;S.loop=false;
- rec.start(500);let alive=true;(async()=>{while(alive){await draw();const k=S.vf??S.cur;const p=Math.min(100,Math.round((k+1)/N*92));const I=$('#vpI');if(I){I.style.width=p+'%';$('#vpT').textContent=`Kare ${Math.min(k+1,N)} / ${N}`}await wait(16)}})();
+ if(!withMic)rec.start(500);else{rec.start(500)}let alive=true;(async()=>{while(alive){await draw();const k=S.vf??S.cur;const p=Math.min(100,Math.round((k+1)/N*92));const I=$('#vpI');if(I){I.style.width=p+'%';$('#vpT').textContent=`Kare ${Math.min(k+1,N)} / ${N}`}await wait(16)}})();
  await wait(600);await playAll(0);alive=false;await wait(60);
  if(!REC.cancel){await draw();await wait(900);endCard(x,W,H);const t0=Date.now();while(Date.now()-t0<2600){endCard(x,W,H);await wait(100)}}
- rec.stop();await done;stream.getTracks().forEach(t=>t.stop());S.narr=keep.narr;S.loop=keep.loop;const cancelled=REC.cancel;REC=null;renderAll();
+ VMUL=1;SKIP=null;RB.remove();document.body.classList.remove('recording');rec.stop();await done;stream.getTracks().forEach(t=>t.stop());if(mic)mic.getTracks().forEach(t=>t.stop());S.narr=keep.narr;S.loop=keep.loop;const cancelled=REC.cancel;REC=null;renderAll();
  if(cancelled){closeModal();return toast('Video iptal edildi')}
  const type=mime.split(';')[0],ext=type==='video/mp4'?'mp4':'webm',blob=new Blob(chunks,{type}),url=URL.createObjectURL(blob),fname=((S.title||'taktik').toLocaleLowerCase('tr-TR').replace(/[^a-z0-9çğıöşü]+/gi,'-').replace(/^-|-$/g,'')||'taktik')+'.'+ext,file=new File([blob],fname,{type});
  const canFile=!!(navigator.canShare&&navigator.canShare({files:[file]}));
