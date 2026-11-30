@@ -1326,7 +1326,7 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  const pl=its.filter(i=>i.t!=='ball'),ballIt=its.find(i=>i.t==='ball');
  const b0=ballIt?posK(0,ballIt.id,ballIt):[52.5,34];
  let me=EYE&&EYE.last&&pl.find(i=>i.id===EYE.last)||[...pl].filter(i=>i.team==='A'&&!i.gk).sort((a,b)=>dist(posK(1,a.id,a),b0)-dist(posK(1,b.id,b),b0))[0]||pl[0];
- let mode='eye',playingE=true,t0=performance.now(),tAcc=0;const D=2300/S.speed,HOLD=1100/S.speed,CYC=D+HOLD;
+ let mode='eye',playingE=true,t0=performance.now(),tAcc=0;const D=2600/S.speed,HOLD=1100/S.speed,CYC=D+HOLD;
  el.innerHTML=`<canvas></canvas><div class="etop"><span class="ttl">👁 ${esc(S.title||'Oyuncunun gözünden')}</span><button class="btn sm on" data-em="eye">Göz</button><button class="btn sm" data-em="back">Arkadan</button><button class="btn sm" data-em="tv">Yayın</button><button class="btn sm" id="eP">❚❚</button><button class="btn sm" id="eR">↺</button><button class="btn sm" id="eX">✕ Kapat</button></div><div class="ecap" id="eCap"></div><div class="epl" id="ePl"></div>`;
  const cv=el.querySelector('canvas'),R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.shadowMap.enabled=true;
  const sc=new T.Scene();sc.background=new T.Color(0x9cc6e8);sc.fog=new T.Fog(0x9cc6e8,90,230);
@@ -1346,17 +1346,23 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  const crowd=w=>{const q=document.createElement('canvas');q.width=1024;q.height=128;const x=q.getContext('2d');x.fillStyle='#4a5866';x.fillRect(0,0,1024,128);const cs=['#d94a3a','#2f6fd6','#f2f2f2','#f5c518','#2b2f36','#8fa3b5'];for(let i=0;i<2600;i++){x.fillStyle=cs[i%6];x.fillRect(Math.random()*1024,8+Math.random()*112,3,4)}const t=new T.CanvasTexture(q);t.wrapS=T.RepeatWrapping;t.repeat.set(w/40,1);t.colorSpace=T.SRGBColorSpace;return t};
  const adc=document.createElement('canvas');adc.width=1024;adc.height=64;const ag=adc.getContext('2d');ag.fillStyle='#0b2a1b';ag.fillRect(0,0,1024,64);ag.fillStyle='#fff';ag.font='700 38px Barlow,Arial';ag.textBaseline='middle';ag.fillText('COACH BOARD PRO  ·  İNAL DIGITAL  ·  ',14,33);ag.fillStyle='#ff5a3c';ag.fillText('inaldigital.com',760,33);const adt=new T.CanvasTexture(adc);adt.wrapS=T.RepeatWrapping;adt.colorSpace=T.SRGBColorSpace;
  [[52.5,-4,110,0],[52.5,72,110,Math.PI],[-5,34,74,Math.PI/2],[110,34,74,-Math.PI/2]].forEach(([x,z,w,r])=>{const t2=adt.clone();t2.needsUpdate=true;t2.repeat.set(w/14,1);const m=new T.Mesh(new T.PlaneGeometry(w,0.9),new T.MeshBasicMaterial({map:t2}));m.position.set(x,0.45,z);m.rotation.y=r;sc.add(m);const st=new T.Mesh(new T.BoxGeometry(w+8,5,10),new T.MeshLambertMaterial({map:crowd(w+8)}));st.position.set(x+(r===Math.PI/2?-9.5:r===-Math.PI/2?9.5:0),1.2,z+(r===0?-9.5:r===Math.PI?9.5:0));st.rotation.y=r;st.rotation.x=0;sc.add(st)});
- // oyuncular
- const skin=[0xf1c9a5,0xc68a5e,0x8d5a3b],dark=new T.MeshLambertMaterial({color:0x151a22}),sockW=new T.MeshLambertMaterial({color:0xf2f2f2});
+ // oyuncular: CC0 manken modeli (Quaternius) + gerçek hareket animasyonları, forma renkleri vertex rengiyle
+ let GL;try{GL=await new T.GLTFLoader().loadAsync('./vendor/player.glb')}catch(e){el.classList.remove('on');el.innerHTML='';document.body.style.overflow='';return toast('3B oyuncu modeli yüklenemedi.')}
+ const base=GL.scene,clips={};GL.animations.forEach(c=>clips[c.name]=c);
+ const SKN=['#f1c9a5','#c68a5e','#8d5a3b'],SH='#1b2130',BT='#111111',HAIR='#2a1d14';
+ const parts=(m)=>{m.updateMatrixWorld(true);const V3=new T.Vector3(),g=m.geometry,si=g.attributes.skinIndex,sw=g.attributes.skinWeight,po=g.attributes.position,bn=m.skeleton.bones.map(b=>b.name),out=new Uint8Array(po.count);
+  for(let i=0;i<po.count;i++){let best=0,bw=-1;for(let j=0;j<4;j++){const w=sw.getComponent(i,j);if(w>bw){bw=w;best=si.getComponent(i,j)}}const n=bn[best]||'',y=(m.getVertexPosition(i,V3),V3.applyMatrix4(m.matrixWorld).y);
+   out[i]=/head|neck/.test(n)?(y>1.74?5:y>1.5?0:1):/hand|f_|thumb|forearm/.test(n)?0:/upper_arm|spine|shoulder/.test(n)?1:/hips/.test(n)?(y>1.0?1:2):/thigh/.test(n)?(y>0.62?2:0):/shin/.test(n)?(y>0.11?3:4):/foot|toe/.test(n)?4:1}return out};
+ const meshes=[];base.traverse(o=>{if(o.isSkinnedMesh){o.userData.parts=parts(o);meshes.push(o.name)}});
+ const MAT=new T.MeshLambertMaterial({vertexColors:true}),VAR={};
+ const variant=(m,shirt,skin)=>{const key=m.name+shirt+skin;if(VAR[key])return VAR[key];const g=m.geometry.clone(),P=m.userData.parts,c=new Float32Array(P.length*3),C=[skin,shirt,SH,shirt,BT,HAIR].map(h=>new T.Color(h));
+  for(let i=0;i<P.length;i++){const k=C[P[i]];c[i*3]=k.r;c[i*3+1]=k.g;c[i*3+2]=k.b}g.setAttribute('color',new T.BufferAttribute(c,3));return VAR[key]=g};
  const numTex=(n,c)=>{const q=document.createElement('canvas');q.width=q.height=128;const x=q.getContext('2d');x.fillStyle=c;x.beginPath();x.arc(64,64,54,0,7);x.fill();x.lineWidth=8;x.strokeStyle='#fff';x.stroke();x.fillStyle='#fff';x.font='700 62px Barlow,Arial';x.textAlign='center';x.textBaseline='middle';x.fillText(n,64,68);const t=new T.CanvasTexture(q);t.colorSpace=T.SRGBColorSpace;return t};
- const figs={};pl.forEach((it,i)=>{const col=pcol(it),cm=new T.MeshLambertMaterial({color:new T.Color(col)}),G=new T.Group();
-  const lg=[-0.11,0.11].map(z=>{const P=new T.Group();const th=new T.Mesh(new T.CylinderGeometry(.085,.07,.5),dark);th.position.y=-.25;const sh=new T.Mesh(new T.CylinderGeometry(.065,.05,.45),sockW);sh.position.y=-.72;P.add(th,sh);P.position.set(0,.95,z);G.add(P);return P});
-  const tor=new T.Mesh(new T.CylinderGeometry(.24,.2,.62,10),cm);tor.position.y=1.28;const sho=new T.Mesh(new T.SphereGeometry(.24,10,8),cm);sho.scale.set(1,.45,1.15);sho.position.y=1.56;
-  const hd=new T.Mesh(new T.SphereGeometry(.13,12,10),new T.MeshLambertMaterial({color:skin[i%3]}));hd.position.y=1.76;
-  const ar=[-0.3,0.3].map(z=>{const P=new T.Group();const a=new T.Mesh(new T.CylinderGeometry(.05,.045,.6),cm);a.position.y=-.3;P.add(a);P.position.set(0,1.55,z);G.add(P);return P});
-  G.add(tor,sho,hd);G.traverse(o=>{if(o.isMesh)o.castShadow=true});
-  const sp=new T.Sprite(new T.SpriteMaterial({map:numTex(it.num||'',col),depthTest:false}));sp.scale.set(.75,.75,1);sp.position.y=2.35;sp.renderOrder=5;G.add(sp);
-  sc.add(G);figs[it.id]={G,lg,ar,sp,yaw:0,ph:Math.random()*6}});
+ const figs={};pl.forEach((it,i)=>{const col=pcol(it),G=T.cloneSkinned(base),sk=SKN[(i*7+3)%3];
+  G.traverse(o=>{if(o.isSkinnedMesh){const src=base.getObjectByName(o.name)||o;o.userData.parts=src.userData.parts;o.geometry=variant(src,col,sk);o.material=MAT;o.castShadow=true;o.frustumCulled=false}});
+  const mx=new T.AnimationMixer(G),act={};['Idle_Loop','Jog_Fwd_Loop','Sprint_Loop'].forEach(n=>{if(clips[n]){const a=mx.clipAction(clips[n]);a.play();a.setEffectiveWeight(n==='Idle_Loop'?1:0);a.time=Math.random()*clips[n].duration;act[n]=a}});
+  const sp=new T.Sprite(new T.SpriteMaterial({map:numTex(it.num||'',col),depthTest:false}));sp.scale.set(.6,.6,1);sp.position.y=2.25;sp.renderOrder=5;
+  const W=new T.Group();W.add(G,sp);sc.add(W);figs[it.id]={G:W,body:G,mx,act,sp,yaw:0,v:0}});
  let ball=null;if(ballIt){ball=new T.Mesh(new T.SphereGeometry(.2,20,16),new T.MeshLambertMaterial({color:0xffffff}));ball.castShadow=true;sc.add(ball);const bs=new T.Sprite(new T.SpriteMaterial({map:numTex('⚽','#ff5a3c'),depthTest:false,transparent:true,opacity:0}));sc.add(bs)}
  // seçim çubuğu
  const ePl=el.querySelector('#ePl');ePl.innerHTML=pl.map(it=>`<button data-ep="${esc(it.id)}" style="background:${pcol(it)}">${esc(it.num||'')}</button>`).join('');
@@ -1378,8 +1384,9 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
   const bp=ballIt?at(ballIt,tAcc):[52.5,34];
   if(ball){const prevB=prev.ball||bp,sp=dist(prevB,bp)/Math.max(dt,1e-3);ball.position.set(bp[0],0.2+Math.min(1.2,sp*0.04),bp[1]);ball.rotation.x+=sp*dt*2;prev.ball=bp}
   for(const it of pl){const f=figs[it.id],p=at(it,tAcc),q=prev[it.id]||p,v=dist(p,q)/Math.max(dt,1e-3);prev[it.id]=p;f.G.position.set(p[0],0,p[1]);
-   const tgt=v>0.4?Math.atan2(-(p[1]-q[1]),p[0]-q[0]):Math.atan2(-(bp[1]-p[1]),bp[0]-p[0]);let d=tgt-f.yaw;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;f.yaw+=d*Math.min(1,dt*6);f.G.rotation.y=f.yaw;
-   const sw=Math.min(1,v/5);f.ph+=dt*(4+v*1.6);const a=Math.sin(f.ph)*0.8*sw;f.lg[0].rotation.z=a;f.lg[1].rotation.z=-a;f.ar[0].rotation.z=-a*.8;f.ar[1].rotation.z=a*.8;f.G.visible=!(mode==='eye'&&it.id===me.id);f.sp.visible=!(mode==='eye'&&it.id===me.id)}
+   f.v+=(v-f.v)*Math.min(1,dt*5);const tgt=f.v>0.5?Math.atan2(p[0]-q[0],p[1]-q[1]):Math.atan2(bp[0]-p[0],bp[1]-p[1]);let d=tgt-f.yaw;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;f.yaw+=d*Math.min(1,dt*6);f.body.rotation.y=f.yaw;
+   const V=f.v,wI=clamp(1-V/1.2,0,1),wS=clamp((V-4.5)/2,0,1),wJ=Math.max(0,1-wI-wS);if(f.act.Idle_Loop)f.act.Idle_Loop.setEffectiveWeight(wI);if(f.act.Jog_Fwd_Loop){f.act.Jog_Fwd_Loop.setEffectiveWeight(wJ);f.act.Jog_Fwd_Loop.setEffectiveTimeScale(clamp(V/3.4,.6,1.5))}if(f.act.Sprint_Loop){f.act.Sprint_Loop.setEffectiveWeight(wS);f.act.Sprint_Loop.setEffectiveTimeScale(clamp(V/6.5,.8,1.4))}
+   f.mx.update(playingE?dt:0);const hide=mode==='eye'&&it.id===me.id;f.body.visible=!hide;f.sp.visible=!hide}
   const mp=at(me,tAcc),dir=new T.Vector2(bp[0]-mp[0],bp[1]-mp[1]);if(dir.length()<0.5)dir.set(me.team==='A'?1:-1,0);dir.normalize();
   let P,Lk;if(mode==='eye'){P=new T.Vector3(mp[0],1.7,mp[1]);Lk=new T.Vector3(bp[0],dist(mp,bp)<6?0.3:1.2,bp[1])}
   else if(mode==='back'){P=new T.Vector3(mp[0]-dir.x*7,4.2,mp[1]-dir.y*7);Lk=new T.Vector3((mp[0]+bp[0])/2,0.8,(mp[1]+bp[1])/2)}
