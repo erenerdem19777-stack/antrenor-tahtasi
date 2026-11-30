@@ -227,6 +227,13 @@ body.tv .tvbug{top:auto;bottom:18px;left:18px}
 @media (max-width:600px){.cap{width:calc(100% - 20px);top:8px;font-size:13px;padding:8px 10px}}
 .tag.okul{background:var(--acc);color:#1d0702}.note2{font-size:13px;margin:0}
 
+
+/* compact TV captions */
+body.tv .cap{font-size:clamp(13px,1.35vw,17px);line-height:1.35;padding:7px 14px;width:min(680px,calc(100% - 240px));background:linear-gradient(90deg,rgba(6,16,11,.8),rgba(6,16,11,.62))}
+body.tv .cap .acts2{font-size:.82em;margin-top:2px}
+body.tv .hud div{font-size:12px;padding:4px 9px;border-radius:8px}
+body.tv .hud{max-width:min(300px,40%)}
+@media (max-height:520px){body.tv .cap{font-size:12px;top:6px;padding:5px 10px;width:calc(100% - 330px);min-width:260px}body.tv .hud{top:auto;bottom:70px;left:10px}body.tv .hud div{font-size:10.5px;padding:3px 7px}body.tv .tvbug{font-size:15px;bottom:10px;left:10px}body.tv .tvbug span{padding:6px 8px}body.tv .tvbug .tt{font-size:12px}body.tv .tvctl{bottom:10px;right:10px}body.tv .tvctl button{width:42px;height:42px}body.tv .zoom{right:10px}}
 /* phone: vertical pitch, touch zoom */
 body.vport .stage svg#pitch{aspect-ratio:76/113}
 body.tv.vport .stage svg#pitch{width:min(100vw,calc(100vh*76/113))}
@@ -238,9 +245,10 @@ body.tv.vport .tvbug{top:10px;bottom:auto;left:10px;font-size:15px}
 body.tv.vport .tvbug span{padding:7px 9px}
 body.tv.vport .tvbug .tt{font-size:12px;max-width:42vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.tv.vport .hud{top:52px;left:10px;max-width:calc(100% - 70px)}
-body.tv.vport .hud div{font-size:11px;padding:4px 8px}
+body.tv.vport .hud div{font-size:10.5px;padding:3px 7px}
+body.tv.vport .hud{max-width:calc(100% - 70px)}
 @media (max-width:600px){.hud div{font-size:11px;padding:4px 8px}.hud{max-width:calc(100% - 64px)}}
-body.tv.vport .cap{top:auto;bottom:80px;width:calc(100% - 20px);font-size:14px}
+body.tv.vport .cap{top:auto;bottom:78px;width:calc(100% - 20px);font-size:12.5px;padding:6px 10px}
 body.tv.vport .tvctl{right:50%;transform:translateX(50%);bottom:14px}
 body.tv.vport .zoom{top:52px;bottom:auto;transform:none;right:10px}
 .zhint{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(6,16,11,.85);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s;z-index:4}
@@ -700,7 +708,7 @@ function updateRadar(pos){const g=$('#gRadar'),hud=$('#hud');if(!S.radar){g.inne
     const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),W=Math.max(...ys)-Math.min(...ys),D=Math.max(...xs)-Math.min(...xs);
     s+=`<polygon points="${hh.map(q=>r2(q[0])+','+r2(q[1])).join(' ')}" fill="${c}" fill-opacity=".14" stroke="${c}" stroke-width=".3" stroke-dasharray="1 .6"/>`;
     let near='';if(ball){const bp=pos[ball.id];let best=null,bd=1e9;for(const p of ps.concat(S.items.filter(i=>i.t==='p'&&i.team===T&&i.gk))){const d=dist(pos[p.id],bp);if(d<bd){bd=d;best=p}}if(best){near=` · topa en yakın ${esc(best.num)} (${bd.toFixed(1)} m)`;s+=`<line x1="${r2(bp[0])}" y1="${r2(bp[1])}" x2="${r2(pos[best.id][0])}" y2="${r2(pos[best.id][1])}" stroke="${c}" stroke-width=".18" stroke-dasharray=".5 .4"/>`}}
-    h+=`<div><i style="background:${c}"></i><b>${T} takımı</b> · genişlik ${Math.round(W)} m · derinlik ${Math.round(D)} m · alan ${Math.round(ar).toLocaleString('tr-TR')} m²${near}</div>`}
+    h+=document.body.classList.contains('tv')?`<div><i style="background:${c}"></i><b>${T}</b> ${Math.round(W)}×${Math.round(D)} m · ${Math.round(ar).toLocaleString('tr-TR')} m²${near?' · ⚽ '+near.split('topa en yakın ')[1]:''}</div>`:`<div><i style="background:${c}"></i><b>${T} takımı</b> · genişlik ${Math.round(W)} m · derinlik ${Math.round(D)} m · alan ${Math.round(ar).toLocaleString('tr-TR')} m²${near}</div>`}
   g.innerHTML=s;hud.innerHTML=h||'<div>Radar için sahada en az 3 oyuncu olmalı.</div>';hud.classList.add('on')}
 function renderTimeline(){const n=S.frames.length;$('#frames').innerHTML=n?S.frames.map((f,i)=>`<button class="fr ${i===S.cur?'on':''}" data-f="${i}" aria-label="Kare ${i+1}">${i+1}${f.note?'<i></i>':''}</button>`).join(''):'<span class="mut" style="font-size:14px;align-self:center">Animasyon için “+ Kare” ile başla, sonra oyuncuları sürükle.</span>';
   $('#fDel').disabled=!n;$('#noteT').textContent=n?`Kare ${S.cur+1} / ${n} notu`:'Tahta notu';const nt=$('#note');if(document.activeElement!==nt)nt.value=n?(S.frames[S.cur].note||''):S.note;
@@ -876,10 +884,11 @@ function exportPng(){const v=svg.viewBox.baseVal,cl=svg.cloneNode(true);cl.query
   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(cl))}
 function clearMenu(){openModal(`<h2>Temizle</h2><div class="blist"><div><span>Bütün çizimleri sil</span><button class="btn sm" data-c="d">Sil</button></div><div><span>Animasyon karelerini sil (son konumlar kalır)</span><button class="btn sm" data-c="f">Sil</button></div><div><span>Ekipmanları sil (huni, direk, manken…)</span><button class="btn sm" data-c="e">Sil</button></div><div><span>Tahtayı sıfırla: sadece dizilişler ve top</span><button class="btn sm danger" data-c="all">Sıfırla</button></div></div><p class="mut">Hepsi geri alınabilir (Ctrl+Z).</p>`,()=>$$('[data-c]').forEach(b=>b.onclick=()=>{pushUndo();const c=b.dataset.c;if(c==='d')S.draws=[];if(c==='f'){S.frames=[];S.cur=0}if(c==='e')S.items=S.items.filter(i=>['p','j','ball'].includes(i.t));if(c==='all')freshBoard();sel=null;closeModal();renderAll()}))}
 function freshBoard(){S.items=[];S.draws=[];S.frames=[];S.cur=0;S.note='';S.title='';setTeam('A',S.fa);setTeam('B',S.fb);S.items.push({id:'ball',t:'ball',x:52.5,y:34})}
-function loadScenario(sc,auto){stopPlay();pushUndo();const F=framesOf(sc);S.age='U16';S.fa=F.fa;S.fb=F.fb;S.items=[];S.draws=[];S.frames=[];setTeam('A',F.fa);setTeam('B',F.fb);S.items.push({id:'ball',t:'ball',x:52.5,y:34});
+let BACK=null;const markBack=auto=>{if(auto&&!document.body.classList.contains('tv'))BACK={v:((document.querySelector('.view.on')||{}).id||'v-taktik').slice(2),y:scrollY}};
+function loadScenario(sc,auto){markBack(auto);stopPlay();pushUndo();const F=framesOf(sc);S.age='U16';S.fa=F.fa;S.fb=F.fb;S.items=[];S.draws=[];S.frames=[];setTeam('A',F.fa);setTeam('B',F.fb);S.items.push({id:'ball',t:'ball',x:52.5,y:34});
   S.frames=F.pos.map((p,i)=>({pos:JSON.parse(JSON.stringify(p)),note:F.notes[i],act:F.acts[i]}));
   applyFrame(0);S.title=sc.t;S.view='full';S.z=1;S.px=S.py=0;S.showB=true;S.tilt=false;if(sc.radar)S.radar=true;sel=null;syncControls();go('taktik');renderAll();if(auto){cinema();setTimeout(()=>playAll(0),450)}}
-function loadDrill(dr,auto){stopPlay();pushUndo();const A=drillAnimC(dr),off=p=>[r2(p[0]+32),r2(p[1]+19)];S.items=A.items.map(i=>({...i,x:r2(i.x+32),y:r2(i.y+19)}));S.draws=[];S.frames=A.frames.map((f,k)=>{const pos={};for(const id in f)pos[id]=off(f[id]);return{pos,note:A.notes[k]}});S.cur=0;applyFrame(0);S.title=dr.t;S.note='';S.view='alan';S.z=1;S.px=S.py=0;S.showB=true;S.tilt=false;sel=null;syncControls();go('taktik');renderAll();if(auto){cinema();setTimeout(()=>playAll(0),450)}else toast('Egzersiz tahtada; ▶ ile sesli oynat.')}
+function loadDrill(dr,auto){markBack(auto);stopPlay();pushUndo();const A=drillAnimC(dr),off=p=>[r2(p[0]+32),r2(p[1]+19)];S.items=A.items.map(i=>({...i,x:r2(i.x+32),y:r2(i.y+19)}));S.draws=[];S.frames=A.frames.map((f,k)=>{const pos={};for(const id in f)pos[id]=off(f[id]);return{pos,note:A.notes[k]}});S.cur=0;applyFrame(0);S.title=dr.t;S.note='';S.view='alan';S.z=1;S.px=S.py=0;S.showB=true;S.tilt=false;sel=null;syncControls();go('taktik');renderAll();if(auto){cinema();setTimeout(()=>playAll(0),450)}else toast('Egzersiz tahtada; ▶ ile sesli oynat.')}
 /* mini animations */
 const MINI=new WeakMap(),DAC={},TAC={},LBLK={pass:'Pas',run:'Koşu',drib:'Top sürme'};
 function drillAnim(dr){const{items,draws}=drillParts(dr.dg);let pos={};items.forEach(i=>pos[i.id]=[i.x,i.y]);const frames=[pos],notes=[dr.d],pl=items.filter(i=>i.t==='p'||i.t==='j'),bl=items.filter(i=>i.t==='ball');
@@ -932,7 +941,7 @@ async function tell(){const notes=S.frames.length?S.frames.map((f,i)=>f.note?`Ka
 
 /* ---------- views ---------- */
 function go(v){if(!['taktik','antrenman','plan','egitim'].includes(v))v='taktik';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));if(location.hash.slice(1)!==v){try{history.replaceState(null,'','#'+v)}catch(e){}}if(v==='plan')renderPlan();if(v!=='taktik')stopPlay();window.scrollTo({top:0})}
-function tv(on){document.body.classList.toggle('tv',on);if(on){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}renderTimeline()}else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}renderAll()}}
+function tv(on){document.body.classList.toggle('tv',on);if(on){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}renderTimeline()}else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}renderAll();if(BACK){const b=BACK;BACK=null;go(b.v);requestAnimationFrame(()=>scrollTo(0,b.y))}}}
 function cinema(){S.narr=true;S.tilt=true;S.loop=false;syncToggles();tv(true);renderAll()}
 
 /* library */
