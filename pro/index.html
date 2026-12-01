@@ -318,6 +318,7 @@ body.tv.vport .zoom{top:52px;bottom:auto;transform:none;right:10px}
 .zhint{position:absolute;left:50%;bottom:90px;transform:translateX(-50%);background:rgba(6,16,11,.85);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .4s;z-index:4}
 .zhint.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+html.embed #eX{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -490,7 +491,8 @@ body.tv.vport .zoom{top:52px;bottom:auto;transform:none;right:10px}
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const EMB=/[?&]embed=1/.test(location.search);if(EMB)document.documentElement.classList.add('embed');
+const store={get(k,d){if(EMB)return d;try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){if(EMB)return;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const r2=v=>Math.round(v*100)/100, clamp=(v,a,b)=>Math.max(a,Math.min(b,v)), dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const wait=ms=>new Promise(r=>setTimeout(r,ms)), uid=()=>'x'+Math.random().toString(36).slice(2,9);
 
@@ -1444,7 +1446,8 @@ syncControls();renderAll();
 if(!H0||H0==='taktik'){document.body.classList.add('tv');renderTimeline()}
 try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){loadVoices()}
 bot(`Merhaba hocam! ${SC.length} taktik hazır. Ne yapmak istediğini yaz ya da söyle: “sahte 9”, “kanat pres tuzağı”, “rakip 5-4-1”. Taktik adını yazınca tahtada sesli oynatırım.`);
-if(/^(s|d|t)=/.test(H0))openShared(H0);else go(H0||'taktik');
+if(EMB){(async()=>{await openShared(H0||'s='+SC[0].id);setTimeout(async()=>{await eyeView();const m=document.querySelector('[data-em=tv]');if(m)m.click();[['eTilt',16],['eZoom',62]].forEach(([i,v])=>{const e=document.getElementById(i);if(e){e.value=v;e.dispatchEvent(new Event('input'))}})},300)})()}
+else if(/^(s|d|t)=/.test(H0))openShared(H0);else go(H0||'taktik');
 }
 </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
