@@ -614,9 +614,17 @@ function setupPos(kind,fa,fb){const c=SETUPS[kind],o={};for(const T of['A','B'])
 function applyOps(pos,ops,mv){const p={...pos},bo=[];for(const op of ops){const m=op.match(/^([AB]\d+)(~?)([>+])(-?[\d.]+),(-?[\d.]+)$/);if(m){const c=p[m[1]];if(!c)continue;const nx=m[3]==='>'?+m[4]:c[0]+ +m[4],ny=m[3]==='>'?+m[5]:c[1]+ +m[5];p[m[1]]=[r2(clamp(nx,-2,107)),r2(clamp(ny,-1,69))];if(mv)mv.add(m[1]);if(m[2])bo.push('ball>'+m[1])}else bo.push(op)}
   for(const b of bo){let m;if(m=b.match(/^ball>([AB]\d+)$/)){const q=p[m[1]];if(q)p.ball=[r2(q[0]+(m[1][0]==='B'?-1.2:1.2)),r2(q[1]+.6)]}else if(m=b.match(/^ball>(-?[\d.]+),(-?[\d.]+)$/))p.ball=[+m[1],+m[2]];else if(b==='shot')p.ball=[105.6,31];else if(b==='shot2')p.ball=[105.6,37]}return p}
 const FOC={};
-function framesOf(sc){if(FOC[sc.id])return FOC[sc.id];const fa=sc.a||'4-3-3',fb=sc.b||'4-4-2';let pos={};[...teamItems('A',fa),...teamItems('B',fb)].forEach(i=>pos[i.id]=[i.x,i.y]);pos.ball=[52.5,34];
+function framesOf(sc){if(FOC[sc.id])return FOC[sc.id];const fa=sc.a||'4-3-3',fb=sc.b||'4-4-2';let pos={};const NUM={};[...teamItems('A',fa),...teamItems('B',fb)].forEach(i=>{pos[i.id]=[i.x,i.y];NUM[i.id]=i.num});pos.ball=[52.5,34];
   if(SETUPS[sc.s])Object.assign(pos,setupPos(sc.s,fa,fb));else if(SETPOS[sc.s])Object.assign(pos,JSON.parse(JSON.stringify(SETPOS[sc.s])));
-  const out=[],notes=[],acts=[],st={};for(const fr of sc.f){const prev=pos,mv=new Set();if(Array.isArray(fr)){pos=applyOps(pos,fr.slice(1),mv);notes.push(fr[0])}else{pos={...pos};for(const k in fr.m){pos[k]=[...fr.m[k]];mv.add(k)}notes.push(fr.n)}if(out.length)react(prev,pos,mv,st);acts.push([...mv]);out.push(pos)}return FOC[sc.id]={fa,fb,pos:out,notes,acts}}
+  const out=[],notes=[],acts=[],st={};for(const fr of sc.f){const prev=pos,mv=new Set();if(Array.isArray(fr)){pos=applyOps(pos,fr.slice(1),mv);notes.push(fr[0])}else{pos={...pos};for(const k in fr.m){pos[k]=[...fr.m[k]];mv.add(k)}notes.push(fr.n)}if(out.length)catchBall(prev,pos,mv,notes[notes.length-1],NUM);if(out.length)react(prev,pos,mv,st);acts.push([...mv]);out.push(pos)}return FOC[sc.id]={fa,fb,pos:out,notes,acts}}
+function catchBall(prev,pos,mv,note,NUM){const b=pos.ball,pb=prev.ball;if(!b||!pb)return;
+  if(dist(b,pb)<0.5){let h=null,hd=2;for(const id in prev){if(!/^[AB]\d+$/.test(id))continue;const d=dist(prev[id],pb);if(d<hd){hd=d;h=id}}if(!h)return;
+    if(mv.has(h)&&dist(pos[h],prev[h])>0.5){const o=[pb[0]-prev[h][0],pb[1]-prev[h][1]];pos.ball=[pos[h][0]+o[0],pos[h][1]+o[1]];mv.add('ball')}else mv.add(h);return}if(b[0]<-0.3||b[0]>105.3||b[1]<-0.3||b[1]>68.3)return;
+  let r=null,rd=9;for(const id in pos){if(!/^[AB]\d+$/.test(id))continue;const d=dist(pos[id],b);if(d<rd){rd=d;r=id}}
+  const mm=[...String(note||'').matchAll(/(\d+)\s*numaraya|(\d+)[’']?(?:ya|ye|a|e)\b(?!\s*\d)/g)].map(m=>m[1]||m[2]);
+  if(mm.length&&r&&rd>2){const want=mm[0],T=r[0];const c=Object.keys(pos).find(id=>id[0]===T&&NUM[id]===want);if(c&&dist(pos[c],b)<12){r=c;rd=dist(pos[c],b)}}
+  if(!r)return;
+  if(rd>0.9){const dx=b[0]-pb[0],dy=b[1]-pb[1],L=Math.hypot(dx,dy)||1;pos[r]=[b[0]-dx/L*0.7,b[1]-dy/L*0.7]}mv.add(r)}
 function react(prev,pos,moved,st){const b=pos.ball,pb=prev.ball||b,dbx=b[0]-pb[0],dby=b[1]-pb[1],ids=Object.keys(pos).filter(k=>/^[AB]\d+$/.test(k)),gk=id=>id.slice(1)==='0';
   let best=null,bd=3.2;for(const id of ids){const d=dist(pos[id],b);if(d<bd){bd=d;best=id}}if(best)st.poss=best[0];const att=st.poss||'A',def=att==='A'?'B':'A',free=ids.filter(id=>!moved.has(id));
   let pr=null,pd=1e9;for(const id of free){if(id[0]!==def||gk(id))continue;const d=dist(prev[id],b);if(d<pd){pd=d;pr=id}}
