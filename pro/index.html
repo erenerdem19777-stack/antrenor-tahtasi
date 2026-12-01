@@ -1389,7 +1389,7 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  const figs={};pl.forEach((it,i)=>{const col=pcol(it),G=T.cloneSkinned(base),sk=SKN[(i*7+3)%3];
   G.traverse(o=>{if(o.isSkinnedMesh){const src=base.getObjectByName(o.name)||o;o.userData.parts=src.userData.parts;o.geometry=variant(src,col,sk);o.material=MAT;o.castShadow=true;o.frustumCulled=false}});
   const mx=new T.AnimationMixer(G),act={};['Idle_Loop','Jog_Fwd_Loop','Sprint_Loop'].forEach(n=>{if(clips[n]){const a=mx.clipAction(clips[n]);a.play();a.setEffectiveWeight(n==='Idle_Loop'?1:0);a.time=Math.random()*clips[n].duration;act[n]=a}});
-  const sp=new T.Sprite(new T.SpriteMaterial({map:numTex(it.num||'',col),depthTest:false,sizeAttenuation:false}));sp.scale.set(.045,.045,1);sp.position.y=2.25;sp.renderOrder=5;
+  const sp=new T.Sprite(new T.SpriteMaterial({map:numTex(it.num||'',col),depthTest:false}));sp.scale.set(.6,.6,1);sp.position.y=2.25;sp.renderOrder=5;
   const W=new T.Group();W.add(G,sp);sc.add(W);figs[it.id]={G:W,body:G,mx,act,sp,yaw:0,v:0}});
  let ball=null;if(ballIt){ball=new T.Mesh(new T.SphereGeometry(.2,20,16),new T.MeshLambertMaterial({color:0xffffff}));ball.castShadow=true;sc.add(ball);const bs=new T.Sprite(new T.SpriteMaterial({map:numTex('⚽','#ff5a3c'),depthTest:false,transparent:true,opacity:0}));sc.add(bs)}
  // seçim çubuğu
@@ -1399,7 +1399,7 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  el.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{mode=b.dataset.em;el.querySelectorAll('[data-em]').forEach(x=>x.classList.toggle('on',x===b));camInit=false});
  el.querySelector('#eTilt').oninput=e=>{tilt=e.target.value/100};el.querySelector('#eZoom').oninput=e=>{const v=e.target.value/100;zoom=v<.4?0.55+v/.4*0.45:1+(v-.4)/.6*1.8;resize()};
  const eP=el.querySelector('#eP');eP.onclick=()=>{playingE=!playingE;eP.textContent=playingE?'❚❚':'▶';if(!playingE){try{speechSynthesis.cancel()}catch(e){}speaking=false}};
- const eS=el.querySelector('#eS'),sSet=()=>{eS.textContent=voice?'🔊':'🔇';eS.classList.toggle('on',voice);el.querySelector('#eCap').style.display=voice?'none':'';requestAnimationFrame(()=>{try{resize()}catch(e){}})};sSet();eS.onclick=()=>{voice=!voice;sSet();if(!voice){try{speechSynthesis.cancel()}catch(e){}speaking=false}};
+ const eS=el.querySelector('#eS'),sSet=()=>{eS.textContent=voice?'🔊':'🔇';eS.classList.toggle('on',voice)};sSet();eS.onclick=()=>{voice=!voice;sSet();if(!voice){try{speechSynthesis.cancel()}catch(e){}speaking=false}};
  const talk=t=>{if(!voice||!t||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';if(trVoice)u.voice=trVoice;u.rate=1;speaking=true;u.onend=u.onerror=()=>{speaking=false};speechSynthesis.speak(u);setTimeout(()=>{speaking=false},Math.min(15000,1500+t.length*90))}catch(e){speaking=false}};
  el.querySelector('#eR').onclick=()=>{tAcc=0;spokeK=-1;lastCap=-1;playingE=true;eP.textContent='❚❚';try{speechSynthesis.cancel()}catch(e){}speaking=false};
  let alive=true;const close=()=>{alive=false;try{speechSynthesis.cancel()}catch(e){}EYE={last:me.id};R.dispose();el.classList.remove('on');el.innerHTML='';document.body.style.overflow=''};el.querySelector('#eX').onclick=close;
