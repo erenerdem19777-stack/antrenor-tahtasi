@@ -165,6 +165,13 @@ pre.sum{white-space:pre-wrap;background:var(--p1);border:1px solid var(--ln);bor
 #eye .etop .btn{background:rgba(7,18,13,.75)}#eye .etop .btn.on{background:var(--ac,#ff5a3c);color:#fff}#eye .ttl{color:#fff;font:700 20px "Barlow Condensed",Arial;margin-right:auto}
 #eye .epl{position:absolute;left:0;right:0;bottom:calc(10px + env(safe-area-inset-bottom));display:flex;gap:6px;overflow-x:auto;padding:0 12px}#eye .epl button{flex:none;width:34px;height:34px;border-radius:50%;border:2px solid rgba(255,255,255,.7);color:#fff;font:700 13px Barlow,Arial;opacity:.9}#eye .epl button.on{border-color:#ffd400;box-shadow:0 0 0 3px #ffd400}
 #eye .ecap{position:absolute;left:50%;top:var(--ecap-top,64px);transform:translateX(-50%);width:max-content;max-width:min(620px,calc(100% - 20px));background:rgba(7,18,13,.72);color:#fff;border-radius:10px;padding:6px 10px;font-size:13px;line-height:1.35;display:none;pointer-events:none}#eye .ecap.on{display:block}#eye .ecap b{color:var(--ac,#ff5a3c);margin-right:6px}
+#eye .esl{position:absolute;top:50%;width:34px;height:min(42vh,300px);transform:translateY(-50%);display:flex;flex-direction:column;align-items:center;justify-content:space-between;pointer-events:none;opacity:.72;transition:opacity .2s}#eye .esl:active,#eye .esl:hover{opacity:1}
+#eye .esl.l{left:6px}#eye .esl.r{right:6px}#eye .esl i{font-style:normal;font-size:13px;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8);line-height:1}
+#eye .esl input{pointer-events:auto;-webkit-appearance:none;appearance:none;background:transparent;writing-mode:vertical-lr;direction:rtl;width:30px;flex:1;margin:6px 0;cursor:pointer}
+#eye .esl input::-webkit-slider-runnable-track{width:4px;border-radius:3px;background:rgba(255,255,255,.55);box-shadow:0 0 3px rgba(0,0,0,.5)}
+#eye .esl input::-moz-range-track{width:4px;border-radius:3px;background:rgba(255,255,255,.55)}
+#eye .esl input::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:#fff;border:3px solid var(--ac,#ff5a3c);box-shadow:0 1px 5px rgba(0,0,0,.5);margin-left:-9px}
+#eye .esl input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid var(--ac,#ff5a3c)}
 #eye .eload{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font:600 18px Barlow,Arial;background:#07120d}
 .vprog{height:10px;border-radius:6px;background:var(--p2,#173126);overflow:hidden;margin:14px 0 8px}.vprog i{display:block;height:100%;width:0;background:var(--ac,#ff5a3c);transition:width .3s}.vres{width:100%;border-radius:12px;background:#000;margin:8px 0 12px;max-height:60vh}
 .vag{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:10px}
@@ -1336,8 +1343,8 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  const pl=its.filter(i=>i.t!=='ball'),ballIt=its.find(i=>i.t==='ball');
  const b0=ballIt?posK(0,ballIt.id,ballIt):[52.5,34];
  let me=EYE&&EYE.last&&pl.find(i=>i.id===EYE.last)||[...pl].filter(i=>i.team==='A'&&!i.gk).sort((a,b)=>dist(posK(1,a.id,a),b0)-dist(posK(1,b.id,b),b0))[0]||pl[0];
- let mode='eye',playingE=true,t0=performance.now(),tAcc=0,voice=S.narr!==false,speaking=false,spokeK=-1;const D=2600/S.speed,HOLD=1100/S.speed,CYC=D+HOLD;
- el.innerHTML=`<canvas></canvas><div class="etop"><span class="ttl">👁 ${esc(S.title||'Oyuncunun gözünden')}</span><button class="btn sm on" data-em="eye">Göz</button><button class="btn sm" data-em="back">Arkadan</button><button class="btn sm" data-em="tv">Yayın</button><button class="btn sm" id="eP">❚❚</button><button class="btn sm" id="eR">↺</button><button class="btn sm" id="eS" aria-label="Sesli anlatım">🔊</button><button class="btn sm" id="eX">✕ Kapat</button></div><div class="ecap" id="eCap"></div><div class="epl" id="ePl"></div>`;
+ let tilt=0,zoom=1,mode='eye',playingE=true,t0=performance.now(),tAcc=0,voice=S.narr!==false,speaking=false,spokeK=-1;const D=2600/S.speed,HOLD=1100/S.speed,CYC=D+HOLD;
+ el.innerHTML=`<canvas></canvas><div class="etop"><span class="ttl">👁 ${esc(S.title||'Oyuncunun gözünden')}</span><button class="btn sm on" data-em="eye">Göz</button><button class="btn sm" data-em="back">Arkadan</button><button class="btn sm" data-em="tv">Yayın</button><button class="btn sm" id="eP">❚❚</button><button class="btn sm" id="eR">↺</button><button class="btn sm" id="eS" aria-label="Sesli anlatım">🔊</button><button class="btn sm" id="eX">✕ Kapat</button></div><div class="ecap" id="eCap"></div><div class="esl l" title="Kamera açısı"><i>🛰️</i><input type="range" id="eTilt" min="0" max="100" value="0" aria-label="Kamera açısı: aşağı alçak, yukarı kuşbakışı"><i>👁</i></div><div class="esl r" title="Yakınlaştır"><i>＋</i><input type="range" id="eZoom" min="0" max="100" value="40" aria-label="Yakınlaştırma"><i>－</i></div><div class="epl" id="ePl"></div>`;
  const cv=el.querySelector('canvas'),R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.shadowMap.enabled=true;
  const sc=new T.Scene();sc.background=new T.Color(0x9cc6e8);sc.fog=new T.Fog(0x9cc6e8,90,230);
  const cam=new T.PerspectiveCamera(70,1,0.1,400);
@@ -1379,6 +1386,7 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  const mark=()=>ePl.querySelectorAll('[data-ep]').forEach(b=>b.classList.toggle('on',b.dataset.ep===me.id));mark();
  ePl.onclick=e=>{const b=e.target.closest('[data-ep]');if(b){me=pl.find(i=>i.id===b.dataset.ep);mark();camInit=false}};
  el.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{mode=b.dataset.em;el.querySelectorAll('[data-em]').forEach(x=>x.classList.toggle('on',x===b));camInit=false});
+ el.querySelector('#eTilt').oninput=e=>{tilt=e.target.value/100};el.querySelector('#eZoom').oninput=e=>{const v=e.target.value/100;zoom=v<.4?0.55+v/.4*0.45:1+(v-.4)/.6*1.8;resize()};
  const eP=el.querySelector('#eP');eP.onclick=()=>{playingE=!playingE;eP.textContent=playingE?'❚❚':'▶';if(!playingE){try{speechSynthesis.cancel()}catch(e){}speaking=false}};
  const eS=el.querySelector('#eS'),sSet=()=>{eS.textContent=voice?'🔊':'🔇';eS.classList.toggle('on',voice)};sSet();eS.onclick=()=>{voice=!voice;sSet();if(!voice){try{speechSynthesis.cancel()}catch(e){}speaking=false}};
  const talk=t=>{if(!voice||!t||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='tr-TR';if(trVoice)u.voice=trVoice;u.rate=1;speaking=true;u.onend=u.onerror=()=>{speaking=false};speechSynthesis.speak(u);setTimeout(()=>{speaking=false},Math.min(15000,1500+t.length*90))}catch(e){speaking=false}};
@@ -1389,7 +1397,7 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  const at=(it,tt)=>{const c=Math.floor(tt/CYC),r=tt-c*CYC;const a=Math.min(c,N-1),b=Math.min(c+1,N-1);const dl=(DLS[a]&&DLS[a][it.id])||0,raw=r<HOLD||a===b?0:(r-HOLD)/D,f=a===b?0:ease(clamp((raw-dl)/(1-dl),0,1));const A=posK(a,it.id,it),B=posK(b,it.id,it);return[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]};
  const total=(N-1)*CYC+HOLD*1.5;let camInit=false,lastCap=-1;const cpos=new T.Vector3(),clook=new T.Vector3(),prev={};
  const capEl=el.querySelector('#eCap');
- const resize=()=>{const tb=el.querySelector('.etop');if(tb)el.style.setProperty('--ecap-top',(tb.offsetHeight+4)+'px');const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=w<h?80:68;cam.updateProjectionMatrix()};resize();window.addEventListener('resize',resize);
+ const resize=()=>{const tb=el.querySelector('.etop');if(tb)el.style.setProperty('--ecap-top',(tb.offsetHeight+4)+'px');const w=el.clientWidth,h=el.clientHeight;R.setSize(w,h,false);cam.aspect=w/h;cam.fov=clamp((w<h?80:68)/zoom,14,105);cam.updateProjectionMatrix()};resize();window.addEventListener('resize',resize);
  let lt=performance.now();
  (function loop(now){if(!alive){window.removeEventListener('resize',resize);return}requestAnimationFrame(loop);const dt=Math.min(.1,(now-lt)/1000);lt=now;
   if(playingE){const c=Math.floor(tAcc/CYC),r=tAcc-c*CYC,holdEnd=r>=HOLD-40&&r<HOLD;if(!(speaking&&holdEnd))tAcc+=dt*1000;if(tAcc>total&&!speaking){tAcc=total;playingE=false;eP.textContent='▶'}}
@@ -1404,6 +1412,8 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
   let P,Lk;if(mode==='eye'){P=new T.Vector3(mp[0],1.7,mp[1]);Lk=new T.Vector3(bp[0],dist(mp,bp)<6?0.3:1.2,bp[1])}
   else if(mode==='back'){P=new T.Vector3(mp[0]-dir.x*7,4.2,mp[1]-dir.y*7);Lk=new T.Vector3((mp[0]+bp[0])/2,0.8,(mp[1]+bp[1])/2)}
   else{P=new T.Vector3(clamp(bp[0],22,83),19,-12);Lk=new T.Vector3(clamp(bp[0],18,87),0,33)}
+  if(tilt>0.001){if(mode==='eye'){const tt=tilt*tilt;P=new T.Vector3(mp[0]-dir.x*tt*14,1.7+tt*42,mp[1]-dir.y*tt*14);if(tilt>.85)Lk=new T.Vector3((mp[0]+bp[0])/2,0,(mp[1]+bp[1])/2)}
+   else{const v=P.clone().sub(Lk),d=v.length(),hz=Math.hypot(v.x,v.z)||1,el0=Math.asin(clamp(v.y/d,-1,1)),el=el0+(Math.PI/2*0.985-el0)*tilt,ux=v.x/hz,uz=v.z/hz;P=new T.Vector3(Lk.x+ux*Math.cos(el)*d,Lk.y+Math.sin(el)*d,Lk.z+uz*Math.cos(el)*d)}}
   if(!camInit){cpos.copy(P);clook.copy(Lk);camInit=true}else{cpos.lerp(P,Math.min(1,dt*(mode==='eye'?8:3)));clook.lerp(Lk,Math.min(1,dt*(mode==='eye'?5:3)))}
   cam.position.copy(cpos);cam.lookAt(clook);R.render(sc,cam)})(performance.now());
 }
