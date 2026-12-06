@@ -1479,6 +1479,14 @@ try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){loadVoices(
 bot(`Merhaba hocam! ${SC.length} taktik hazır. Ne yapmak istediğini yaz ya da söyle: “sahte 9”, “kanat pres tuzağı”, “rakip 5-4-1”. Taktik adını yazınca tahtada sesli oynatırım.`);
 if(EMB){(async()=>{await openShared(H0||'s='+SC[0].id);setTimeout(async()=>{await eyeView();const m=document.querySelector('[data-em=tv]');if(m)m.click();[['eTilt',16],['eZoom',62]].forEach(([i,v])=>{const e=document.getElementById(i);if(e){e.value=v;e.dispatchEvent(new Event('input'))}})},300)})()}
 else if(/^(s|d|t)=/.test(H0))openShared(H0);else go(H0||'taktik');
+// Ekran kararmasın: TV yayınında, animasyon oynarken ve video kaydında ekranı açık tutar (Wake Lock).
+// Mevcut işlevlere dokunmaz; durumu 1,5 sn'de bir kontrol eder. Desteklemeyen tarayıcıda sessizce hiçbir şey yapmaz.
+(()=>{if(!('wakeLock' in navigator))return;let lock=null,busy=false;
+  const need=()=>document.visibilityState==='visible'&&(document.body.classList.contains('tv')||document.body.classList.contains('recording')||playing||anRec);
+  async function sync(){if(busy)return;busy=true;try{
+    if(need()){if(!lock||lock.released){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}
+    else if(lock){const l=lock;lock=null;await l.release()}}catch(e){}finally{busy=false}}
+  setInterval(sync,1500);document.addEventListener('visibilitychange',sync)})();
 }
 </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
