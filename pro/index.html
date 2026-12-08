@@ -321,6 +321,27 @@ body.tv.vport .zoom{top:52px;bottom:auto;transform:none;right:10px}
 html.embed #eX{display:none!important}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+/* Yana kayan satırlar: kenarda solma + ok düğmesi (devamı olduğunu gösterir) */
+.hs-r{-webkit-mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,#000 calc(100% - 44px),transparent)}
+.hs-l{-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 44px),transparent)}
+.hs-l.hs-r{-webkit-mask-image:linear-gradient(to right,transparent,#000 44px,#000 calc(100% - 44px),transparent);mask-image:linear-gradient(to right,transparent,#000 44px,#000 calc(100% - 44px),transparent)}
+.hsArr{position:absolute;z-index:60;width:40px;height:40px;margin-top:-20px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(10,24,17,.92);color:#fff;font:700 22px/1 system-ui;display:none;align-items:center;justify-content:center;box-shadow:0 4px 14px rgba(0,0,0,.45);cursor:pointer;padding:0}
+.hsArr.on{display:flex}
+body.tv .hsArr{display:none!important}
+/* Telefonda ana sekmeler üst üste binmesin: genişlik yazının uzunluğuna göre paylaşılsın */
+@media (max-width:600px){.nav button{flex:1 1 auto;min-width:0;padding:9px 5px;font-size:clamp(12px,3.6vw,14px);letter-spacing:-.1px}}
+/* TV yayınında sayfa iki parmakla büyütülmesin (sahanın kendi yakınlaştırması çalışır); normal sayfalarda büyütme açık kalır */
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html:has(body.tv),body.tv{touch-action:pan-x pan-y}
+/* TV yayını alt düğmeleri: dar telefonlarda da tek satıra sığsın, yana kaymasın */
+@media (max-width:600px){body.tv .tvctl{overflow:visible!important;justify-content:center!important;gap:4px!important;left:6px!important;right:6px!important;width:auto!important;max-width:none!important}
+  body.tv .tvctl>:first-child,body.tv .tvctl>:last-child{margin:0!important}
+  body.tv .tvctl>button{flex:1 1 0!important;width:auto!important;min-width:32px!important;max-width:48px!important;height:44px!important}
+  body.tv .tvctl svg{width:20px;height:20px}
+  body.tv .tvctl .b3d .t3d{font-size:18px}}
+@media (prefers-reduced-motion:reduce){.hsArr{transition:none}}
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs id="gdefs">
@@ -1521,6 +1542,36 @@ try{loadVoices();speechSynthesis.onvoiceschanged=loadVoices}catch(e){loadVoices(
 bot(`Merhaba hocam! ${SC.length} taktik hazır. Ne yapmak istediğini yaz ya da söyle: “sahte 9”, “kanat pres tuzağı”, “rakip 5-4-1”. Taktik adını yazınca tahtada sesli oynatırım.`);
 if(EMB){(async()=>{await openShared(H0||'s='+SC[0].id);setTimeout(async()=>{await eyeView();const m=document.querySelector('[data-em=tv]');if(m)m.click();[['eTilt',16],['eZoom',62]].forEach(([i,v])=>{const e=document.getElementById(i);if(e){e.value=v;e.dispatchEvent(new Event('input'))}})},300)})()}
 else if(/^(s|d|t)=/.test(H0))openShared(H0);else go(H0||'taktik');
+// Ekran kararmasın: TV yayınında, animasyon oynarken ve video kaydında ekranı açık tutar (Wake Lock).
+// Mevcut işlevlere dokunmaz; durumu 1,5 sn'de bir kontrol eder. Desteklemeyen tarayıcıda sessizce hiçbir şey yapmaz.
+(()=>{if(!('wakeLock' in navigator))return;let lock=null,busy=false;
+  const need=()=>document.visibilityState==='visible'&&(document.body.classList.contains('tv')||document.body.classList.contains('recording')||playing||anRec);
+  async function sync(){if(busy)return;busy=true;try{
+    if(need()){if(!lock||lock.released){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}
+    else if(lock){const l=lock;lock=null;await l.release()}}catch(e){}finally{busy=false}}
+  setInterval(sync,1500);document.addEventListener('visibilitychange',sync)})();
+// Yana kayan satırlar (ayarlar, çizim araçları, kareler): devamı varsa kenarda ‹ › oku ve solma gösterilir.
+// Satırların kendisine dokunulmaz; oklar sayfanın üstüne ayrı yerleştirilir. İlk açılışta satır bir kez hafifçe kayıp geri döner.
+(()=>{const rows=['.bar','#tools','#frames'].map(s=>document.querySelector(s)).filter(Boolean);if(!rows.length)return;
+  const mk=(row,dir)=>{const b=document.createElement('button');b.type='button';b.className='hsArr';b.textContent=dir>0?'›':'‹';b.setAttribute('aria-label',dir>0?'Diğer seçenekler (sağa kaydır)':'Önceki seçenekler (sola kaydır)');
+    b.onclick=()=>row.scrollBy({left:dir*Math.max(120,row.clientWidth*.7),behavior:'smooth'});document.body.appendChild(b);return b};
+  const A=rows.map(r=>({r,L:mk(r,-1),R:mk(r,1)}));
+  function upd(){for(const a of A){const r=a.r,vis=r.getClientRects().length&&!document.body.classList.contains('tv'),over=vis&&r.scrollWidth>r.clientWidth+4;
+    const more=over&&r.scrollLeft+r.clientWidth<r.scrollWidth-4,less=over&&r.scrollLeft>4;
+    r.classList.toggle('hs-r',more);r.classList.toggle('hs-l',less);a.R.classList.toggle('on',more);a.L.classList.toggle('on',less);
+    if(over){const b=r.getBoundingClientRect(),y=b.top+scrollY+b.height/2;a.R.style.top=a.L.style.top=y+'px';a.R.style.left=(b.right+scrollX-44)+'px';a.L.style.left=(b.left+scrollX+4)+'px'}}}
+  rows.forEach(r=>r.addEventListener('scroll',upd,{passive:true}));addEventListener('resize',upd);addEventListener('scroll',upd,{passive:true});setInterval(upd,800);upd();
+  // İlk açılışta bir kez "kayabilir" ipucu
+  let seen={};try{seen=JSON.parse(localStorage.getItem('atp_hs')||'{}')}catch(e){}
+  if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>es.forEach(e=>{const r=e.target,k=r.id||r.className;if(!e.isIntersecting||seen[k]||r.scrollWidth<=r.clientWidth+4)return;
+      seen[k]=1;try{localStorage.setItem('atp_hs',JSON.stringify(seen))}catch(x){}io.unobserve(r);
+      if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;setTimeout(()=>{r.scrollBy({left:70,behavior:'smooth'});setTimeout(()=>r.scrollBy({left:-70,behavior:'smooth'}),650)},400)}),{threshold:.9});
+    rows.forEach(r=>io.observe(r))}})();
+// TV yayınında sayfa iki parmakla büyütülmesin: Android için viewport TV'de geçici kilitlenir, iPhone için gesture olayları durdurulur
+(()=>{const vp=document.querySelector('meta[name=viewport]');if(!vp)return;const base=vp.content;let was=null;
+  const sync=()=>{const on=document.body.classList.contains('tv');if(on===was)return;was=on;vp.setAttribute('content',on?base+',maximum-scale=1,user-scalable=no':base)};
+  new MutationObserver(sync).observe(document.body,{attributes:true,attributeFilter:['class']});sync();
+  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>{if(document.body.classList.contains('tv'))e.preventDefault()},{passive:false}))})();
 }
 </script>
 <script>if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}))</script>
