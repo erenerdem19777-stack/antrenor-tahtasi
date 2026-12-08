@@ -634,21 +634,21 @@ pen:{A9:[92.6,34.5],ball:[94,34],A7:[88,40],A8:[88,28],A3:[87.5,46],A2:[87.5,22]
 cornerDef:{B8:[0.6,0.6],ball:[1.2,1.2],A0:[1.5,34],A1:[4,26],A2:[6,30],A3:[6,38],A4:[4,42],A5:[11,24],A6:[10,34],A7:[11,44],A8:[20,20],A9:[48,30],A10:[50,46],B0:[96,34],B1:[8,40],B2:[9,32],B3:[7,27],B4:[12,38],B5:[14,30],B6:[18,44],B7:[22,28],B9:[30,34],B10:[40,40]}};
 const SC=[...OLD,...T2].sort((a,b)=>CATS.indexOf(a.c)-CATS.indexOf(b.c));
 const LS=[
-{id:'d1e1',c:'Temel ders',t:'1’e 1 savunma: neden çalım yiyorsun?',age:'U8+',a:'4-3-3',b:'4-3-3',d:'Düz koşup ayak uzatmak çalım yedirir. Yavaşla, yan dur, rakibi çizgiye yönlendir, doğru anı bekle.',f:[
-{m:{B8:[42,57],ball:[40.8,57.2],A4:[26,58]},n:'Rakibin 11 numarası topla üstüne geliyor. Sen 2 numarasın.'},
-{m:{A4:[37.5,57],B8:[40,56.5],ball:[38.9,56.6]},n:'Hata: Düz koşup ayağını uzatıyorsun. Ağırlığın önde, dönemezsin.'},
-{m:{B8:[30,49],ball:[28.9,49.2],A4:[38.5,58]},n:'Rakip topu yana itip geçti. Çalımı böyle yersin.'},
+{id:'d1e1',c:'Temel ders',focus:'A4',pair:'B8',cam:'side',calm:true,t:'1’e 1 savunma: neden çalım yiyorsun?',age:'U8+',a:'4-3-3',b:'4-3-3',d:'Düz koşup ayak uzatmak çalım yedirir. Yavaşla, yan dur, rakibi çizgiye yönlendir, doğru anı bekle.',f:[
+{m:{B8:[42,57],ball:[40.8,57.2],A4:[26,58],A7:[48,38],A10:[62,42],A6:[42,30],A5:[44,18],A3:[20,40]},n:'Rakibin 11 numarası topla üstüne geliyor. Sen 2 numarasın.'},
+{m:{A4:[37.5,57],B8:[40,56.5],ball:[38.9,56.6]},p:{A4:'lunge'},n:'Hata: Düz koşup ayağını uzatıyorsun. Ağırlığın önde, dönemezsin.'},
+{m:{B8:[30,49],ball:[28.9,49.2],A4:[38.5,58]},p:{A4:'lunge'},n:'Rakip topu yana itip geçti. Çalımı böyle yersin.'},
 {m:{B8:[42,57],ball:[40.8,57.2],A4:[26,58]},n:'Şimdi doğrusu. Aynı başlangıç.'},
-{m:{A4:[35,56.5]},n:'Hızlı yaklaş, son iki metrede yavaşla. Yan dur, dizler bükük, bir ayak önde.'},
-{m:{B8:[36,62.5],ball:[34.9,62.7],A4:[33.5,60.5]},n:'İçeriyi kapat, rakibi çizgiye yönlendir. Acele etme, onunla birlikte geri git.'},
-{m:{ball:[33.6,62.6],A4:[32.8,61.8],B8:[35.5,63.5]},n:'Top ayağından açıldığı an müdahale et. Top senin.'},
+{m:{A4:[35,56.5]},p:{A4:'stance'},n:'Hızlı yaklaş, son iki metrede yavaşla. Yan dur, dizler bükük, bir ayak önde.'},
+{m:{B8:[36,62.5],ball:[34.9,62.7],A4:[33.5,60.5]},p:{A4:'stance'},n:'İçeriyi kapat, rakibi çizgiye yönlendir. Acele etme, onunla birlikte geri git.'},
+{m:{ball:[33.6,62.6],A4:[32.8,61.8],B8:[35.5,63.5]},p:{A4:'tackle'},n:'Top ayağından açıldığı an müdahale et. Top senin.'},
 {m:{ball:[35.2,52.4]},n:'Topu kazandın; hemen en yakın arkadaşına, 10 numaraya ver.'}]},
-{id:'dmarkaj',c:'Temel ders',t:'Markaj nedir? Rakibin arkasından koşmak değildir',age:'U8+',a:'4-3-3',b:'4-3-3',d:'Doğru markaj: rakiple kale arasında durmak, doğru mesafede kalmak, topu ve adamı aynı anda görmek.',f:[
-{m:{B6:[58,34],ball:[56.8,34.2],B9:[30,37],A3:[34,39],A2:[22,28],A6:[44,34]},n:'Rakibin 9 numarası ceza sahasına yakın. Sen 4 numarasın, onu tutuyorsun.'},
-{m:{B9:[17,31],ball:[17.8,31.2],A3:[27,36]},n:'Hata: Rakibin önünde durup sadece topu izledin. 9 arkana koştu, pas geldi. Peşinden koşmak geç kalmaktır.'},
-{m:{B9:[30,37],ball:[56.8,34.2],A3:[25.5,37.5]},n:'Şimdi doğrusu. Rakiple kale arasında dur, bir kol mesafesi geride.'},
-{m:{B9:[19,31.5],A3:[17.8,32.6]},n:'9 koşunca sen de koş. Hep onunla kale arasında kal.'},
-{m:{ball:[18.6,32.2]},n:'Pas geldiğinde topa önce sen ulaşırsın.'},
+{id:'dmarkaj',c:'Temel ders',focus:'A3',pair:'B9',cam:'side',calm:true,t:'Markaj nedir? Rakibin arkasından koşmak değildir',age:'U8+',a:'4-3-3',b:'4-3-3',d:'Doğru markaj: rakiple kale arasında durmak, doğru mesafede kalmak, topu ve adamı aynı anda görmek.',f:[
+{m:{B6:[58,34],ball:[56.8,34.2],B9:[30,37],A3:[34,39],A2:[22,28],A6:[44,34]},p:{A3:'flat'},n:'Rakibin 9 numarası ceza sahasına yakın. Sen 4 numarasın, onu tutuyorsun.'},
+{m:{B9:[17,31],ball:[17.8,31.2],A3:[27,36]},p:{A3:'flat'},n:'Hata: Rakibin önünde durup sadece topu izledin. 9 arkana koştu, pas geldi. Peşinden koşmak geç kalmaktır.'},
+{m:{B9:[30,37],ball:[56.8,34.2],A3:[25.5,37.5]},p:{A3:'watch'},n:'Şimdi doğrusu. Rakiple kale arasında dur, bir kol mesafesi geride.'},
+{m:{B9:[19,31.5],A3:[17.8,32.6]},p:{A3:'watch'},n:'9 koşunca sen de koş. Hep onunla kale arasında kal.'},
+{m:{ball:[18.6,32.2]},p:{A3:'tackle'},n:'Pas geldiğinde topa önce sen ulaşırsın.'},
 {m:{ball:[35,34.6]},n:'Markaj: doğru yer, doğru mesafe, topu ve adamı aynı anda görmek.'}]},
 {id:'d231',c:'Temel ders',t:'2-3-1 dizilişi (7’ye 7)',age:'U8–U12',a:'2-3-1',b:'3-2-1',d:'7’ye 7 maçlar için: iki savunma, üç orta saha, bir forvet. Kısa oyun kurma, kanatlardan genişlik, forvetin derinlik koşusu.',f:[
 {m:{ball:[5.2,34.4]},n:'7’ye 7’de en çok kullanılan dizilişlerden biri: 1 kaleci, 2 savunma, 3 orta saha, 1 forvet.'},
@@ -678,7 +678,7 @@ function applyOps(pos,ops,mv){const p={...pos},bo=[];for(const op of ops){const 
 const FOC={};
 function framesOf(sc){if(FOC[sc.id])return FOC[sc.id];const fa=sc.a||'4-3-3',fb=sc.b||'4-4-2';let pos={};const NUM={};[...teamItems('A',fa),...teamItems('B',fb)].forEach(i=>{pos[i.id]=[i.x,i.y];NUM[i.id]=i.num});pos.ball=[52.5,34];
   if(SETUPS[sc.s])Object.assign(pos,setupPos(sc.s,fa,fb));else if(SETPOS[sc.s])Object.assign(pos,JSON.parse(JSON.stringify(SETPOS[sc.s])));
-  const out=[],notes=[],acts=[],st={};for(const fr of sc.f){const prev=pos,mv=new Set();if(Array.isArray(fr)){pos=applyOps(pos,fr.slice(1),mv);notes.push(fr[0])}else{pos={...pos};for(const k in fr.m){pos[k]=[...fr.m[k]];mv.add(k)}notes.push(fr.n)}if(out.length)catchBall(prev,pos,mv,notes[notes.length-1],NUM);if(out.length)react(prev,pos,mv,st);acts.push([...mv]);out.push(pos)}return FOC[sc.id]={fa,fb,pos:out,notes,acts}}
+  const out=[],notes=[],acts=[],st={};for(const fr of sc.f){const prev=pos,mv=new Set();if(Array.isArray(fr)){pos=applyOps(pos,fr.slice(1),mv);notes.push(fr[0])}else{pos={...pos};for(const k in fr.m){pos[k]=[...fr.m[k]];mv.add(k)}notes.push(fr.n)}if(out.length)catchBall(prev,pos,mv,notes[notes.length-1],NUM);if(out.length&&!sc.calm)react(prev,pos,mv,st);acts.push([...mv]);out.push(pos)}return FOC[sc.id]={fa,fb,pos:out,notes,acts}}
 function catchBall(prev,pos,mv,note,NUM){const b=pos.ball,pb=prev.ball;if(!b||!pb)return;
   if(dist(b,pb)<0.5){let h=null,hd=2;for(const id in prev){if(!/^[AB]\d+$/.test(id))continue;const d=dist(prev[id],pb);if(d<hd){hd=d;h=id}}if(!h)return;
     if(mv.has(h)&&dist(pos[h],prev[h])>0.5){const o=[pb[0]-prev[h][0],pb[1]-prev[h][1]];pos.ball=[pos[h][0]+o[0],pos[h][1]+o[1]];mv.add('ball')}else mv.add(h);return}if(b[0]<-0.3||b[0]>105.3||b[1]<-0.3||b[1]>68.3)return;
@@ -1428,7 +1428,7 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  const b0=ballIt?posK(0,ballIt.id,ballIt):[52.5,34];
  let me=EYE&&EYE.last&&pl.find(i=>i.id===EYE.last)||[...pl].filter(i=>i.team==='A'&&!i.gk).sort((a,b)=>dist(posK(1,a.id,a),b0)-dist(posK(1,b.id,b),b0))[0]||pl[0];
  let tilt=0,zoom=1,mode='eye',playingE=true,t0=performance.now(),tAcc=0,voice=S.narr!==false,speaking=false,spokeK=-1;const D=2600/S.speed,HOLD=1100/S.speed,CYC=D+HOLD;
- el.innerHTML=`<div class="etop"><span class="ttl">${esc(S.title||'3B izle')}</span><div class="eseg"><button class="on" data-em="eye">Göz</button><button data-em="back">Arkadan</button><button data-em="tv">Yayın</button></div><button class="eib" id="eP" aria-label="Duraklat">❚❚</button><button class="eib" id="eR" aria-label="Baştan">↺</button><button class="eib" id="eS" aria-label="Sesli anlatım">🔊</button><button class="eib" id="eX" aria-label="Kapat">✕</button></div><div class="ecap" id="eCap"></div><div class="evw"><canvas></canvas><div class="esl l" title="Kamera açısı"><i>🛰️</i><input type="range" id="eTilt" min="0" max="100" value="0" aria-label="Kamera açısı: aşağı alçak, yukarı kuşbakışı"><i>👁</i></div><div class="esl r" title="Yakınlaştır"><i>＋</i><input type="range" id="eZoom" min="0" max="100" value="40" aria-label="Yakınlaştırma"><i>－</i></div></div><div class="epl" id="ePl"></div>`;
+ el.innerHTML=`<div class="etop"><span class="ttl">${esc(S.title||'3B izle')}</span><div class="eseg"><button class="on" data-em="eye">Göz</button><button data-em="back">Arkadan</button><button data-em="tv">Yayın</button><button data-em="side">Yan</button></div><button class="eib" id="eP" aria-label="Duraklat">❚❚</button><button class="eib" id="eR" aria-label="Baştan">↺</button><button class="eib" id="eS" aria-label="Sesli anlatım">🔊</button><button class="eib" id="eX" aria-label="Kapat">✕</button></div><div class="ecap" id="eCap"></div><div class="evw"><canvas></canvas><div class="esl l" title="Kamera açısı"><i>🛰️</i><input type="range" id="eTilt" min="0" max="100" value="0" aria-label="Kamera açısı: aşağı alçak, yukarı kuşbakışı"><i>👁</i></div><div class="esl r" title="Yakınlaştır"><i>＋</i><input type="range" id="eZoom" min="0" max="100" value="40" aria-label="Yakınlaştırma"><i>－</i></div></div><div class="epl" id="ePl"></div>`;
  const cv=el.querySelector('canvas'),R=new T.WebGLRenderer({canvas:cv,antialias:true});R.setPixelRatio(Math.min(2,window.devicePixelRatio||1));R.shadowMap.enabled=true;R.shadowMap.type=T.PCFSoftShadowMap;R.toneMapping=T.ACESFilmicToneMapping;R.toneMappingExposure=1.0;
  const sc=new T.Scene();sc.background=new T.Color(0xa9cbe6);sc.fog=new T.Fog(0xb9d3e6,140,330);
  {const q=document.createElement('canvas');q.width=16;q.height=512;const x=q.getContext('2d'),gr=x.createLinearGradient(0,0,0,512);gr.addColorStop(0,'#3f7fc4');gr.addColorStop(.42,'#7fb2e0');gr.addColorStop(.5,'#c9def0');gr.addColorStop(1,'#c9def0');x.fillStyle=gr;x.fillRect(0,0,16,512);
@@ -1483,15 +1483,16 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
   G.updateMatrixWorld(true);let chest=null;G.traverse(o=>{if(!chest&&o.isBone&&/spine\.?_?003/.test(o.name))chest=o});if(chest){const back=new T.Mesh(new T.PlaneGeometry(.26,.26),new T.MeshBasicMaterial({map:backTex(it.num||''),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-4,side:T.DoubleSide}));back.position.set(0,1.32,-0.215);back.rotation.y=Math.PI;G.add(back);G.updateMatrixWorld(true);chest.attach(back)}
   const ring=new T.Mesh(new T.PlaneGeometry(1.5,1.5),new T.MeshBasicMaterial({map:ringTex(col),transparent:true,depthWrite:false,blending:T.AdditiveBlending}));ring.rotation.x=-Math.PI/2;ring.position.y=0.03;ring.renderOrder=2;
   const blob=new T.Mesh(new T.PlaneGeometry(1.1,1.1),blobM);blob.rotation.x=-Math.PI/2;blob.position.y=0.02;
-  let thR=null,shR=null;G.traverse(o=>{if(o.isBone){if(/thigh\.?R$/.test(o.name))thR=o;if(/shin\.?R$/.test(o.name))shR=o}});
-  const W=new T.Group();W.add(G,blob,ring);sc.add(W);figs[it.id]={G:W,body:G,mx,act,ring,yaw:0,v:0,thR,shR}});
+  let thR=null,shR=null;const BN={};G.traverse(o=>{if(o.isBone){if(/thigh\.?R$/.test(o.name))thR=o;if(/shin\.?R$/.test(o.name))shR=o;const k=o.name.replace(/^DEF-/,'').replace(/[._]/g,'');BN[k]=o}});
+  const W=new T.Group();W.add(G,blob,ring);sc.add(W);figs[it.id]={G:W,body:G,mx,act,ring,yaw:0,v:0,thR,shR,BN}});
  let ball=null;if(ballIt){const bq=document.createElement('canvas');bq.width=256;bq.height=128;const bx=bq.getContext('2d');bx.fillStyle='#fbfbfb';bx.fillRect(0,0,256,128);bx.fillStyle='#16181c';[[32,30],[96,30],[160,30],[224,30],[0,64],[64,64],[128,64],[192,64],[256,64],[32,98],[96,98],[160,98],[224,98]].forEach(([cx,cy])=>{bx.beginPath();for(let j=0;j<5;j++){const an=j/5*Math.PI*2-Math.PI/2;bx.lineTo(cx+Math.cos(an)*11,cy+Math.sin(an)*9)}bx.fill()});const btx=new T.CanvasTexture(bq);btx.colorSpace=T.SRGBColorSpace;
   ball=new T.Mesh(new T.SphereGeometry(.13,24,18),new T.MeshStandardMaterial({map:btx,roughness:.45}));ball.castShadow=true;sc.add(ball);const bs=new T.Sprite(new T.SpriteMaterial({map:numTex('⚽','#ff5a3c'),depthTest:false,transparent:true,opacity:0}));sc.add(bs)}
  // seçim çubuğu
  const ePl=el.querySelector('#ePl');ePl.innerHTML=pl.map(it=>`<button data-ep="${esc(it.id)}" style="background:${pcol(it)}">${esc(it.num||'')}</button>`).join('');
  const mark=()=>ePl.querySelectorAll('[data-ep]').forEach(b=>b.classList.toggle('on',b.dataset.ep===me.id));mark();
  ePl.onclick=e=>{const b=e.target.closest('[data-ep]');if(b){me=pl.find(i=>i.id===b.dataset.ep);mark();camInit=false}};
- el.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{mode=b.dataset.em;el.querySelectorAll('[data-em]').forEach(x=>x.classList.toggle('on',x===b));camInit=false});
+ el.querySelectorAll('[data-em]').forEach(b=>b.onclick=()=>{mode=b.dataset.em;el.querySelectorAll('[data-em]').forEach(x=>x.classList.toggle('on',x===b));camInit=false;sideS=null});
+ {const L0=(typeof SCA!=='undefined'?SCA:SC).find(x=>x.t===S.title&&x.focus);if(L0){const fm=pl.find(i=>i.id===L0.focus);if(fm){me=fm;if(typeof mark==='function')mark()}if(L0.cam){mode=L0.cam;el.querySelectorAll('[data-em]').forEach(x=>x.classList.toggle('on',x.dataset.em===mode))}}}
  el.querySelector('#eTilt').oninput=e=>{tilt=e.target.value/100};el.querySelector('#eZoom').oninput=e=>{const v=e.target.value/100;zoom=v<.4?0.55+v/.4*0.45:1+(v-.4)/.6*1.8;resize()};
  const eP=el.querySelector('#eP');eP.onclick=()=>{playingE=!playingE;eP.textContent=playingE?'❚❚':'▶';if(!playingE){try{speechSynthesis.cancel()}catch(e){}speaking=false}};
  const eS=el.querySelector('#eS'),sSet=()=>{eS.textContent=voice?'🔊':'🔇';eS.classList.toggle('on',voice)};sSet();eS.onclick=()=>{voice=!voice;sSet();if(!voice){try{speechSynthesis.cancel()}catch(e){}speaking=false}};
@@ -1502,8 +1503,19 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  const DLS=[];for(let k=0;k<N-1;k++){const A={},B={};its.forEach(it=>{A[it.id]=posK(k,it.id,it);B[it.id]=posK(k+1,it.id,it)});DLS.push(stagger(A,B,its))}
  const at=(it,tt)=>{const c=Math.floor(tt/CYC),r=tt-c*CYC;const a=Math.min(c,N-1),b=Math.min(c+1,N-1);const dl=(DLS[a]&&DLS[a][it.id])||0,raw=r<HOLD||a===b?0:(r-HOLD)/D,f=a===b?0:ease(clamp((raw-dl)/(1-dl),0,1));const A=posK(a,it.id,it),B=posK(b,it.id,it);return[A[0]+(B[0]-A[0])*f,A[1]+(B[1]-A[1])*f]};
  const KI=[];for(let k=0;k<N-1;k++){const A=ballIt?posK(k,ballIt.id,ballIt):null,B=ballIt?posK(k+1,ballIt.id,ballIt):null;let ki=null;if(A&&dist(A,B)>4){let best=null,bd=2.6;for(const it of pl){const d=dist(posK(k,it.id,it),A);if(d<bd){bd=d;best=it.id}}const shot=B[0]>104.8||B[0]<0.2,d=dist(A,B);ki={k:best,shot,h:shot?Math.min(2.2,d*.07):d>24?Math.min(11,d*.2):0,pw:shot||d>24?1:.7,dir:Math.atan2(B[0]-A[0],B[1]-A[1])}}KI.push(ki)}
+ const LSN=(typeof SCA!=='undefined'?SCA:SC).find(x=>x.t===S.title&&x.focus),PFR=LSN?LSN.f.map(fr=>fr.p||{}):[];
+ const POSES={stance:{spine001:[.32],thighL:[-.3],thighR:[-.75],shinL:[.9],shinR:[.8],upperarmL:[0,0,.45],upperarmR:[0,0,-.45],yaw:.55},
+  lunge:{spine001:[.55],thighR:[-1.25],shinR:[.15],thighL:[.35],shinL:[.5],upperarmL:[.3,0,.6],upperarmR:[.3,0,-.6],yaw:0},
+  tackle:{spine001:[.35],thighR:[-.95],shinR:[.2],thighL:[-.3],shinL:[.85],upperarmL:[0,0,.4],upperarmR:[0,0,-.4],yaw:.3},
+  watch:{spine001:[.2],thighL:[-.3],thighR:[-.35],shinL:[.6],shinR:[.6],upperarmL:[0,0,.25],upperarmR:[0,0,-.25],yaw:.9},
+  flat:{spine001:[-.06],yaw:0}};
+ const poseOf=(k,id)=>(PFR[k]||{})[id]||null,AXV=[new T.Vector3(1,0,0),new T.Vector3(0,1,0),new T.Vector3(0,0,1)],fv=new T.Vector3();
+ function posesFor(id){if(!LSN)return[];const c=Math.floor(tAcc/CYC),r0=tAcc-c*CYC,a=Math.min(c,N-1);if(a<N-1&&r0>=HOLD){const e=clamp((r0-HOLD)/D/0.4,0,1),w=e*e*(3-2*e);return[[poseOf(a,id),1-w],[poseOf(a+1,id),w]].filter(x=>x[0]&&x[1]>0.001)}const pz=poseOf(a,id);return pz?[[pz,1]]:[]}
+ function applyPose(f,list){if(!list.length){f.body.position.y=0;return 0}const B=f.BN,feet=[B.footL,B.footR].filter(Boolean);f.body.position.y=0;f.body.updateMatrixWorld(true);const y0=Math.min(...feet.map(b=>b.getWorldPosition(fv).y));let yaw=0;
+  for(const [nm,w] of list){const P=POSES[nm];if(!P)continue;yaw+=(P.yaw||0)*w;for(const k in P){if(k==='yaw'||!B[k])continue;P[k].forEach((ang,ax)=>{if(ang)B[k].quaternion.multiply(qa.setFromAxisAngle(AXV[ax],ang*w))})}}
+  f.body.updateMatrixWorld(true);const y1=Math.min(...feet.map(b=>b.getWorldPosition(fv).y));f.body.position.y=y0-y1;return yaw}
  let KICK=null;const KS=window.__KS||1,AX=new T.Vector3(1,0,0),qa=new T.Quaternion(),bAx=new T.Vector3();
- const total=(N-1)*CYC+HOLD*1.5;let camInit=false,lastCap=-1;const cpos=new T.Vector3(),clook=new T.Vector3(),prev={};
+ const total=(N-1)*CYC+HOLD*1.5;let camInit=false,lastCap=-1,sideS=null;const cpos=new T.Vector3(),clook=new T.Vector3(),prev={};
  const capEl=el.querySelector('#eCap');
  const vw=el.querySelector('.evw'),resize=()=>{const w=Math.max(1,vw.clientWidth),h=Math.max(1,vw.clientHeight);R.setSize(w,h,false);cam.aspect=w/h;cam.fov=clamp((w<h?80:68)/zoom,14,105);cam.updateProjectionMatrix()};resize();window.addEventListener('resize',resize);
  let lt=performance.now();
@@ -1519,9 +1531,10 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
   for(const it of pl){const f=figs[it.id],p=PP[it.id],q=prev[it.id]||p,v=dist(p,q)/Math.max(dt,1e-3);prev[it.id]=p;f.G.position.set(p[0],0,p[1]);
    f.v+=(v-f.v)*Math.min(1,dt*5);const kk=KICK&&KICK.id===it.id&&KICK.e<.36;const tgt=kk?KICK.dir:f.v>0.5?Math.atan2(p[0]-q[0],p[1]-q[1]):Math.atan2(bp[0]-p[0],bp[1]-p[1]);let d=tgt-f.yaw;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;f.yaw+=d*Math.min(1,dt*6);f.body.rotation.y=f.yaw;
    const V=f.v,wI=clamp(1-V/1.2,0,1),wS=clamp((V-4.5)/2,0,1),wJ=Math.max(0,1-wI-wS);if(f.act.Idle_Loop)f.act.Idle_Loop.setEffectiveWeight(wI);if(f.act.Jog_Fwd_Loop){f.act.Jog_Fwd_Loop.setEffectiveWeight(wJ);f.act.Jog_Fwd_Loop.setEffectiveTimeScale(clamp(V/3.4,.6,1.5))}if(f.act.Sprint_Loop){f.act.Sprint_Loop.setEffectiveWeight(wS);f.act.Sprint_Loop.setEffectiveTimeScale(clamp(V/6.5,.8,1.4))}
-   f.mx.update(playingE?dt:0);if(KICK&&KICK.id===it.id&&f.thR){const e=KICK.e,pw=KICK.pw;let th=0,sh=0;if(e<.1){const s2=e/.1;th=-.95*s2;sh=1.4*s2}else if(e<.17){const s2=(e-.1)/.07;th=-.95+1.95*s2;sh=1.4*(1-s2)}else if(e<.34){th=1-(e-.17)/.17}f.thR.quaternion.multiply(qa.setFromAxisAngle(AX,-th*pw*KS));if(f.shR)f.shR.quaternion.multiply(qa.setFromAxisAngle(AX,sh*pw*KS))}const hide=mode==='eye'&&it.id===me.id;f.body.visible=!hide;f.ring.visible=!hide&&it.id!==me.id;if(it.id===me.id){meRing.position.x=p[0];meRing.position.z=p[1];const pu=1+Math.sin(now/260)*.06;meRing.scale.set(pu,pu,1);meRing.visible=!hide}}
+   f.mx.update(playingE?dt:0);if(KICK&&KICK.id===it.id&&f.thR){const e=KICK.e,pw=KICK.pw;let th=0,sh=0;if(e<.1){const s2=e/.1;th=-.95*s2;sh=1.4*s2}else if(e<.17){const s2=(e-.1)/.07;th=-.95+1.95*s2;sh=1.4*(1-s2)}else if(e<.34){th=1-(e-.17)/.17}f.thR.quaternion.multiply(qa.setFromAxisAngle(AX,-th*pw*KS));if(f.shR)f.shR.quaternion.multiply(qa.setFromAxisAngle(AX,sh*pw*KS))}{const yo=applyPose(f,posesFor(it.id));if(yo)f.body.rotation.y=f.yaw+yo}const hide=mode==='eye'&&it.id===me.id;f.body.visible=!hide;f.ring.visible=!hide&&it.id!==me.id;if(it.id===me.id){meRing.position.x=p[0];meRing.position.z=p[1];const pu=1+Math.sin(now/260)*.06;meRing.scale.set(pu,pu,1);meRing.visible=!hide}}
   const mp=at(me,tAcc),dir=new T.Vector2(bp[0]-mp[0],bp[1]-mp[1]);if(dir.length()<0.5)dir.set(me.team==='A'?1:-1,0);dir.normalize();
   let P,Lk;if(mode==='eye'){P=new T.Vector3(mp[0],1.7,mp[1]);const db=dist(mp,bp);if(db<6){const fy=figs[me.id]?figs[me.id].yaw:0,ux=db>1.5?dir.x:Math.sin(fy),uz=db>1.5?dir.y:Math.cos(fy);Lk=new T.Vector3(mp[0]+ux*12,0.6,mp[1]+uz*12)}else Lk=new T.Vector3(bp[0],1.2,bp[1])}
+  else if(mode==='side'){const pI=LSN&&LSN.pair&&pl.find(i=>i.id===LSN.pair),tp=pI?at(pI,tAcc):bp,sd=new T.Vector2(tp[0]-mp[0],tp[1]-mp[1]);if(sd.length()>0.5){sd.normalize();dir.copy(sd)}const db=dist(mp,tp),mx=(mp[0]+tp[0])/2,mz=(mp[1]+tp[1])/2;if(sideS==null)sideS=(-dir.y*(52.5-mx)+dir.x*(34-mz))>=0?1:-1;const d2=Math.max(5,Math.min(13,db*0.6+4.5));P=new T.Vector3(mx-dir.y*sideS*d2,1.55,mz+dir.x*sideS*d2);Lk=new T.Vector3(mx,0.8,mz)}
   else if(mode==='back'){P=new T.Vector3(mp[0]-dir.x*7,4.2,mp[1]-dir.y*7);Lk=new T.Vector3((mp[0]+bp[0])/2,0.8,(mp[1]+bp[1])/2)}
   else{P=new T.Vector3(clamp(bp[0],22,83),19,-12);Lk=new T.Vector3(clamp(bp[0],18,87),0,33)}
   if(tilt>0.001){if(mode==='eye'){const tt=tilt*tilt;P=new T.Vector3(mp[0]-dir.x*tt*14,1.7+tt*42,mp[1]-dir.y*tt*14);if(tilt>.85)Lk=new T.Vector3((mp[0]+bp[0])/2,0,(mp[1]+bp[1])/2)}
