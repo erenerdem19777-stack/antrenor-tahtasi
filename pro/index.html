@@ -330,9 +330,13 @@ body.tv.vport.clean .stage{padding-top:56px}
 body.tv.vport.clean .stage{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 body.tv.vport.clean .zoom{top:10px!important}
 .zoom #zRot{display:none}body.tv .zoom #zRot{display:grid;place-items:center}
-body.tv:not(.vport) .stage{padding-bottom:calc(62px + env(safe-area-inset-bottom));box-sizing:border-box}
-body.tv:not(.vport) .stage{padding-left:6px;padding-right:62px}
+body.tv:not(.vport) .stage{padding:4px 4px calc(4px + env(safe-area-inset-bottom));box-sizing:border-box}
+
 body.tv .mvlab{display:none!important}
+body.tv:not(.vport) .tvctl,body.tv:not(.vport) .zoom,body.tv:not(.vport) .marksT{transition:opacity .35s}
+body.tv:not(.vport).idle .tvctl,body.tv:not(.vport).idle .zoom,body.tv:not(.vport).idle .marksT{opacity:0!important;pointer-events:none!important}
+body.tv:not(.vport) .tvctl>button{height:40px!important;max-width:44px!important}
+body.tv:not(.vport) .zoom button{width:36px!important;height:36px!important}
 body.tv .stage.tilt svg#pitch{transform:none!important}body.tv .stage.tilt{background:radial-gradient(60% 60% at 50% 40%,#1f5c33,#06100b)}
 body.tv.vport .stage{padding:112px 0 calc(150px + env(safe-area-inset-bottom));box-sizing:border-box}
 body.tv .stage svg#pitch{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
@@ -1588,6 +1592,9 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
  cb.onchange=()=>{document.body.classList.toggle('clean',!cb.checked);store.set('atpPro.marks',cb.checked)};
  $('#zRot').onclick=async()=>{const land=matchMedia('(orientation: landscape)').matches;try{if(!land){if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}else{try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement)await document.exitFullscreen()}}catch(e){toast(land?'Telefonu dik tutun.':'Telefonu yan çevirin; ekran döndürme kilidi kapalı olsun.')}}}
 {let lastTV=null;new MutationObserver(()=>{const k=document.body.className.includes('tv');if(k!==lastTV){lastTV=k;try{setVB()}catch(e){}}}).observe(document.body,{attributes:true,attributeFilter:['class']})}
+{let it=null;const B=document.body,arm=()=>{clearTimeout(it);B.classList.remove('idle');if(B.classList.contains('tv')&&!B.classList.contains('vport'))it=setTimeout(()=>{if(B.classList.contains('tv')&&!B.classList.contains('vport'))B.classList.add('idle')},3000)};
+ const wake=e=>{const was=B.classList.contains('idle');arm();if(was&&B.classList.contains('tv')){e.preventDefault();e.stopPropagation()}};
+ document.addEventListener('pointerdown',wake,true);document.addEventListener('keydown',arm,true);new MutationObserver(()=>{if(B.classList.contains('tv')&&!B.classList.contains('vport')&&!it)arm();if(!B.classList.contains('tv')||B.classList.contains('vport')){clearTimeout(it);it=null;B.classList.remove('idle')}}).observe(B,{attributes:true,attributeFilter:['class']})}
 /* ---------- start ---------- */
 {const _LS=loadScenario,_LD=loadDrill;loadScenario=function(sc,a){_LS(sc,a);_srcMark('s',sc.id)};loadDrill=function(d,a){_LD(d,a);_srcMark('d',d.id)}}
 const H0=location.hash.slice(1);
