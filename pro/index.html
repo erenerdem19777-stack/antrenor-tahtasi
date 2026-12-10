@@ -327,14 +327,14 @@ body.tv:not(.vport):not(.clean) .marksT{bottom:auto;top:56px;left:auto;right:70p
 body.tv.clean .hud,body.tv.clean .cap,body.tv.clean .tvbug,body.tv.clean #gRadar,body.tv.clean #gAuto,body.tv.clean #gDraw,body.tv.clean #gMvM,body.tv.clean #gTemp,body.tv.clean .mvkeep,body.tv.clean .mvlab{display:none!important}
 body.tv.clean #gItems.focus .it:not(.act){opacity:1!important}
 body.tv.vport.clean .stage{padding-top:56px}
-body.tv.vport.clean .stage svg#pitch{width:min(100vw,calc((100svh - 150px - env(safe-area-inset-bottom))*76/113))!important}
+body.tv.vport.clean .stage{padding-bottom:calc(70px + env(safe-area-inset-bottom))}
 body.tv.vport.clean .zoom{top:10px!important}
 .zoom #zRot{display:none}body.tv .zoom #zRot{display:grid;place-items:center}
 body.tv:not(.vport) .stage{padding-bottom:calc(62px + env(safe-area-inset-bottom));box-sizing:border-box}
-body.tv:not(.vport) .stage svg#pitch{width:min(calc(100vw - 120px),calc((100svh - 70px - env(safe-area-inset-bottom))*113/76))!important;height:auto!important}
+body.tv:not(.vport) .stage{padding-left:6px;padding-right:62px}
 body.tv .mvlab{display:none!important}
 body.tv.vport .stage{padding:112px 0 calc(150px + env(safe-area-inset-bottom));box-sizing:border-box}
-body.tv.vport .stage svg#pitch{width:min(100vw,calc((100svh - 262px - env(safe-area-inset-bottom))*76/113))!important;height:auto!important}
+body.tv .stage svg#pitch{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
 body.tv.vport .zoom{top:54px!important;bottom:auto!important;right:10px!important;transform:none!important;flex-direction:row!important;gap:6px!important}
 body.tv.vport .zoom button{width:38px!important;height:38px!important;min-height:0!important}
 body.tv.vport .hud{max-width:calc(100% - 150px)!important}
@@ -879,7 +879,8 @@ const body2=i=>`<g transform="${tf(i,i.x,i.y,0)}">${body(i)}</g>`;
 /* ---------- board rendering ---------- */
 const ORD={ladder:0,goal:0,cone:1,pole:1,man:1,p:2,j:2,ball:3};
 const vis=it=>!(it.t==='p'&&it.team==='B'&&!S.showB);
-function setVB(){const b=VIEWS[EV()],w=b[2]/S.z,h=b[3]/S.z,cx=b[0]+b[2]/2+S.px,cy=b[1]+b[3]/2+S.py;svg.setAttribute('viewBox',`${r2(cx-w/2)} ${r2(cy-h/2)} ${r2(w)} ${r2(h)}`);world.setAttribute('transform',ROT()?'matrix(0 -1 1 0 0 105)':'')}
+const TVV={full:[-1.6,-1.6,108.2,71.2],vfull:[-1.6,-1.6,71.2,108.2]};
+function setVB(){const ev=EV(),b=(document.body.classList.contains('tv')&&TVV[ev])||VIEWS[ev],w=b[2]/S.z,h=b[3]/S.z,cx=b[0]+b[2]/2+S.px,cy=b[1]+b[3]/2+S.py;svg.setAttribute('viewBox',`${r2(cx-w/2)} ${r2(cy-h/2)} ${r2(w)} ${r2(h)}`);world.setAttribute('transform',ROT()?'matrix(0 -1 1 0 0 105)':'')}
 function renderItems(){const vr=VR();$('#gItems').innerHTML=S.items.filter(vis).sort((a,b)=>ORD[a.t]-ORD[b.t]).map(it=>itemSVG(it,sel&&sel.kind==='item'&&sel.id===it.id,vr)).join('')}
 function renderDraws(){const f=S.vf??S.cur,vr=VR();$('#gDraw').innerHTML=S.draws.filter(d=>d.f==null||!S.frames.length||d.f===f).map(d=>drawSVG(d,sel&&sel.kind==='draw'&&sel.id===d.id,0,vr)).join('')}
 function enrichFrames(){const fs=S.frames,out=[],st={};let prevO=null;
@@ -1585,6 +1586,7 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
 {const cb=$('#marksCb');const on=store.get('atpPro.marks',false);cb.checked=!!on;document.body.classList.toggle('clean',!on);
  cb.onchange=()=>{document.body.classList.toggle('clean',!cb.checked);store.set('atpPro.marks',cb.checked)};
  $('#zRot').onclick=async()=>{const land=matchMedia('(orientation: landscape)').matches;try{if(!land){if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}else{try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement)await document.exitFullscreen()}}catch(e){toast(land?'Telefonu dik tutun.':'Telefonu yan çevirin; ekran döndürme kilidi kapalı olsun.')}}}
+{let lastTV=null;new MutationObserver(()=>{const k=document.body.className.includes('tv');if(k!==lastTV){lastTV=k;try{setVB()}catch(e){}}}).observe(document.body,{attributes:true,attributeFilter:['class']})}
 /* ---------- start ---------- */
 {const _LS=loadScenario,_LD=loadDrill;loadScenario=function(sc,a){_LS(sc,a);_srcMark('s',sc.id)};loadDrill=function(d,a){_LD(d,a);_srcMark('d',d.id)}}
 const H0=location.hash.slice(1);
