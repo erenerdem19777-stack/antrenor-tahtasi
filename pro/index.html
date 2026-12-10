@@ -333,6 +333,7 @@ body.tv.vport.clean .zoom{top:10px!important}
 body.tv:not(.vport) .stage{padding-bottom:calc(62px + env(safe-area-inset-bottom));box-sizing:border-box}
 body.tv:not(.vport) .stage{padding-left:6px;padding-right:62px}
 body.tv .mvlab{display:none!important}
+body.tv .stage.tilt svg#pitch{transform:none!important}body.tv .stage.tilt{background:radial-gradient(60% 60% at 50% 40%,#1f5c33,#06100b)}
 body.tv.vport .stage{padding:112px 0 calc(150px + env(safe-area-inset-bottom));box-sizing:border-box}
 body.tv .stage svg#pitch{width:100%!important;height:100%!important;max-width:none!important;max-height:none!important}
 body.tv.vport .zoom{top:54px!important;bottom:auto!important;right:10px!important;transform:none!important;flex-direction:row!important;gap:6px!important}
@@ -1281,7 +1282,7 @@ function gmModal(id){const g=GM[id],s=SCA.find(x=>x.id===id);if(!g)return;
 document.addEventListener('click',e=>{const a=e.target.closest('[data-gm]');if(a){e.preventDefault();gmModal(a.dataset.gm)}});
 function go(v){if(!['taktik','antrenman','plan','egitim','analiz'].includes(v))v='taktik';$$('.view').forEach(x=>x.classList.toggle('on',x.id==='v-'+v));$$('#nav button').forEach(b=>b.setAttribute('aria-current',b.dataset.go===v));if(location.hash.slice(1)!==v){try{history.replaceState(null,'','#'+v)}catch(e){}}if(v==='plan')renderPlan();if(v!=='taktik')stopPlay();window.scrollTo({top:0})}
 function tv(on){document.body.classList.toggle('tv',on);if(on){try{if(!document.fullscreenElement)document.documentElement.requestFullscreen?.().catch(()=>{})}catch(e){}renderTimeline()}else{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}renderAll();if(BACK){const b=BACK;BACK=null;go(b.v);requestAnimationFrame(()=>scrollTo(0,b.y))}}}
-function cinema(){S.narr=true;S.tilt=true;S.loop=false;syncToggles();tv(true);renderAll()}
+function cinema(){S.narr=true;S.tilt=false;S.loop=false;syncToggles();tv(true);renderAll()}
 
 /* library */
 const AB=[['Tümü',0,99],['U8–U9',8,9],['U10–U11',10,11],['U12–U13',12,13],['U14–U15',14,15],['U16–U19',16,19]];
