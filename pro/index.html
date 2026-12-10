@@ -319,6 +319,19 @@ body.tv.vport .zoom{top:52px;bottom:auto;transform:none;right:10px}
 .zhint.on{opacity:1}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 html.embed #eX{display:none!important}
+.marksT{display:none}
+body.tv .marksT{display:flex;position:absolute;z-index:6;align-items:center;gap:7px;padding:6px 11px 6px 8px;border-radius:999px;background:rgba(6,16,11,.72);border:1px solid rgba(255,255,255,.18);color:#e8f1ec;font:600 12.5px Barlow,sans-serif;cursor:pointer;-webkit-tap-highlight-color:transparent;left:10px;top:10px}
+body.tv .marksT input{width:17px;height:17px;margin:0;accent-color:#ff5a3c}
+body.tv:not(.clean) .marksT{top:auto;bottom:calc(132px + env(safe-area-inset-bottom))}
+body.tv:not(.vport):not(.clean) .marksT{bottom:auto;top:56px;left:auto;right:70px}
+body.tv.clean .hud,body.tv.clean .cap,body.tv.clean .tvbug,body.tv.clean #gRadar,body.tv.clean #gAuto,body.tv.clean #gDraw,body.tv.clean #gMvM,body.tv.clean #gTemp,body.tv.clean .mvkeep,body.tv.clean .mvlab{display:none!important}
+body.tv.clean #gItems.focus .it:not(.act){opacity:1!important}
+body.tv.vport.clean .stage{padding-top:56px}
+body.tv.vport.clean .stage svg#pitch{width:min(100vw,calc((100svh - 150px - env(safe-area-inset-bottom))*76/113))!important}
+body.tv.vport.clean .zoom{top:10px!important}
+.zoom #zRot{display:none}body.tv .zoom #zRot{display:grid;place-items:center}
+body.tv:not(.vport) .stage{padding-bottom:calc(62px + env(safe-area-inset-bottom));box-sizing:border-box}
+body.tv:not(.vport) .stage svg#pitch{width:min(calc(100vw - 120px),calc((100svh - 70px - env(safe-area-inset-bottom))*113/76))!important;height:auto!important}
 body.tv .mvlab{display:none!important}
 body.tv.vport .stage{padding:112px 0 calc(150px + env(safe-area-inset-bottom));box-sizing:border-box}
 body.tv.vport .stage svg#pitch{width:min(100vw,calc((100svh - 262px - env(safe-area-inset-bottom))*76/113))!important;height:auto!important}
@@ -412,8 +425,9 @@ html:has(body.tv),body.tv{touch-action:pan-x pan-y}
     <div>
       <div class="stage" id="stage">
         <svg id="pitch" viewBox="-4 -4 113 76" xmlns="http://www.w3.org/2000/svg"><g id="world"><g id="gPitch"></g><g id="gRadar" pointer-events="none"></g><g id="gDraw"></g><g id="gAuto" pointer-events="none"></g><g id="gItems"></g><g id="gTemp" pointer-events="none"></g><g id="gMvM" opacity="0" pointer-events="none"></g></g></svg><svg id="mvl" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs id="mvDefs"></defs><g id="mvStand"></g><g id="mvGoals"></g><g id="mvFig"></g></svg>
+        <label class="marksT" id="marksT"><input type="checkbox" id="marksCb"><span>Yazı ve işaretler</span></label>
         <div class="hud" id="hud"></div>
-        <div class="zoom"><button id="zIn" aria-label="Yakınlaş">+</button><button id="zOut" aria-label="Uzaklaş">−</button><button id="zFit" aria-label="Sığdır">⤢</button><button id="zFs" aria-label="Tam ekran"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+        <div class="zoom"><button id="zIn" aria-label="Yakınlaş">+</button><button id="zOut" aria-label="Uzaklaş">−</button><button id="zFit" aria-label="Sığdır">⤢</button><button id="zRot" aria-label="Yatay izle" title="Yatay izle"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="10" rx="2"/><path d="M8 3.5l-2 2 2 2M6 5.5h6"/></svg></button><button id="zFs" aria-label="Tam ekran"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
         <div class="zhint" id="zhint">👆 İki parmakla yakınlaştır · çift dokun</div><div class="tvbug" id="tvbug"><span class="ta" contenteditable="true" spellcheck="false">EV</span><span class="sc" contenteditable="true" spellcheck="false">0 – 0</span><span class="tb" contenteditable="true" spellcheck="false">DEP</span><span class="tt" id="tvTitle"></span></div>
         <div class="cap" id="cap"></div>
         <div class="tvctl"><button id="tvPrev" aria-label="Önceki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 5h2v14H6zM20 5v14L9 12z"/></svg></button><button id="tvPlay" aria-label="Oynat"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></button><button id="tvNext" aria-label="Sonraki kare"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16 5h2v14h-2zM4 5v14l11-7z"/></svg></button><button id="tvShare" aria-label="Link gönder" title="Link gönder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12v7a2 2 0 002 2h12a2 2 0 002-2v-7"/><path d="M16 6l-4-4-4 4"/><path d="M12 2v13"/></svg></button><button id="tvEye" aria-label="3B izle" title="3B izle: oyuncunun gözünden, arkadan, yayın kamerası" class="b3d"><span class="t3d">3B</span></button><button id="tvVid" aria-label="Video yap" title="WhatsApp için video yap"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l6-3v10l-6-3z"/></svg></button><button id="tvExit" aria-label="Yayından çık" style="font-size:20px">✕</button></div>
@@ -1568,6 +1582,9 @@ async function eyeView(){if(S.frames.length<2)return toast('Önce bir taktik ya 
   STANDS[0].visible=!(mode==='tv'&&tilt<.5);cam.position.copy(cpos);cam.lookAt(clook);R.render(sc,cam)})(performance.now());
 }
 
+{const cb=$('#marksCb');const on=store.get('atpPro.marks',false);cb.checked=!!on;document.body.classList.toggle('clean',!on);
+ cb.onchange=()=>{document.body.classList.toggle('clean',!cb.checked);store.set('atpPro.marks',cb.checked)};
+ $('#zRot').onclick=async()=>{const land=matchMedia('(orientation: landscape)').matches;try{if(!land){if(!document.fullscreenElement)await document.documentElement.requestFullscreen({navigationUI:'hide'});await screen.orientation.lock('landscape')}else{try{screen.orientation.unlock()}catch(e){}if(document.fullscreenElement)await document.exitFullscreen()}}catch(e){toast(land?'Telefonu dik tutun.':'Telefonu yan çevirin; ekran döndürme kilidi kapalı olsun.')}}}
 /* ---------- start ---------- */
 {const _LS=loadScenario,_LD=loadDrill;loadScenario=function(sc,a){_LS(sc,a);_srcMark('s',sc.id)};loadDrill=function(d,a){_LD(d,a);_srcMark('d',d.id)}}
 const H0=location.hash.slice(1);
