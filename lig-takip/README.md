@@ -13,4 +13,5 @@ Antrenör Tahtası ailesinin programı. Kaynak kodu bu klasörde durur.
 
 ## Geliştirme notları
 <!-- Her işten sonra en üste bir satır ekle: tarih · kim · ne yapıldı · yarım kalan -->
+- 2026-12-15 · Claude · ChatGPT'den gelen AKTARIM.md ve mevcut yayına (chatgpt.site) yönlendiren index.html eklendi. YARIM: src/ (asıl kaynak kod) henüz gelmedi.
 - 2026-12-15 · Claude · Klasör açıldı, kod ChatGPT'den bekleniyor.
